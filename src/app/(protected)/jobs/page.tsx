@@ -169,7 +169,7 @@ export default function MyJobsPage() {
 
   if (isPending || (session && loading)) {
     return (
-      <div className="flex items-center justify-center py-24">
+      <div className="flex items-center justify-center py-10">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
       </div>
     );
@@ -181,7 +181,7 @@ export default function MyJobsPage() {
 
   return (
     <>
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <PageHeader
           title="My Jobs"
           description="Track your application history and bookmarked opportunities."
@@ -267,12 +267,14 @@ export default function MyJobsPage() {
             </span>
             <div className="h-4 w-px bg-background/20" />
             <button
+              type="button"
               onClick={handleBulkUnsave}
               className="whitespace-nowrap font-black text-destructive-foreground text-sm transition-colors hover:text-red-400"
             >
               Remove Selected
             </button>
             <button
+              type="button"
               onClick={() => setSelectedJobs(new Set())}
               className="whitespace-nowrap font-medium text-background/60 text-sm transition-colors hover:text-background"
             >

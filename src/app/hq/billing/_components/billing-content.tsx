@@ -25,6 +25,7 @@ import {
   YAxis,
 } from "recharts";
 import { toast } from "sonner";
+import { AiUsagePanel } from "@/app/hq/billing/_components/ai-usage-panel";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -39,8 +40,8 @@ function ContentSkeleton() {
   return (
     <>
       <div className="grid gap-4 md:grid-cols-3">
-        {Array.from({ length: 3 }).map((_, i) => (
-          <Skeleton key={i} className="h-[110px] rounded-xl" />
+        {["s1", "s2", "s3"].map((slot) => (
+          <Skeleton key={slot} className="h-[110px] rounded-xl" />
         ))}
       </div>
       <div className="grid gap-4 md:grid-cols-2">
@@ -157,7 +158,7 @@ export function BillingContent() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="font-medium text-sm">Efficiency</CardTitle>
-            <Activity className="h-4 w-4 text-purple-500" />
+            <Activity className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
             <div className="font-bold text-2xl">
@@ -460,6 +461,10 @@ export function BillingContent() {
           </div>
         </CardContent>
       </Card>
+      <AiUsagePanel
+        actions={data?.actions ?? []}
+        errors={data?.aiErrors ?? []}
+      />
     </>
   );
 }

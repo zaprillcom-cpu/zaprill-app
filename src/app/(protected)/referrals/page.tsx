@@ -150,7 +150,7 @@ export default function ReferralsPage() {
       : 0;
 
   return (
-    <main className="mx-auto max-w-4xl space-y-8 px-4 py-10 sm:px-6">
+    <main className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:px-6">
       {/* ── Hero header ── */}
       <div className="flex items-start gap-4">
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 dark:bg-emerald-950/60">
@@ -168,7 +168,7 @@ export default function ReferralsPage() {
       </div>
 
       {loading ? (
-        <div className="flex items-center justify-center py-20">
+        <div className="flex items-center justify-center py-10">
           <Loader2 size={32} className="animate-spin text-muted-foreground" />
         </div>
       ) : (
@@ -411,7 +411,7 @@ export default function ReferralsPage() {
                     desc: "You get a discount coupon automatically applied to your next renewal. Your friend gets one too.",
                   },
                 ].map((step, i) => (
-                  <li key={i} className="flex items-start gap-4">
+                  <li key={step.title} className="flex items-start gap-4">
                     <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 font-black text-primary text-sm">
                       {i + 1}
                     </span>

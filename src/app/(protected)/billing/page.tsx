@@ -25,6 +25,7 @@ import {
 } from "@/services/billing/subscription.service";
 import type { Subscription } from "@/types/billing";
 import { BillingInvoiceTable } from "./_components/billing-invoice-table";
+import { CancelSubscriptionButton } from "./_components/cancel-subscription-button";
 import { RenewalReminder } from "./_components/renewal-reminder";
 
 export const metadata = {
@@ -95,7 +96,7 @@ export default async function BillingPage() {
   }
 
   return (
-    <div className="container mx-auto max-w-4xl space-y-8 py-10">
+    <div className="container mx-auto max-w-4xl space-y-6 py-6">
       <PageHeader
         title="Billing"
         description="Manage your plan and view invoices."
@@ -134,6 +135,13 @@ export default async function BillingPage() {
                   {new Date(typedSub.currentPeriodStart).toLocaleDateString()} —{" "}
                   {new Date(typedSub.currentPeriodEnd).toLocaleDateString()}
                 </p>
+                {typedSub.status !== "canceled" ? (
+                  <div className="mt-4">
+                    <CancelSubscriptionButton
+                      accessEndLabel={accessEndLabel ?? null}
+                    />
+                  </div>
+                ) : null}
               </div>
 
               {isExpiringSoon && accessEndsAt && daysUntilExpiry !== null ? (
@@ -180,7 +188,7 @@ export default async function BillingPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <BillingInvoiceTable invoices={invoices as any} />
+          <BillingInvoiceTable invoices={invoices} />
         </CardContent>
       </Card>
     </div>

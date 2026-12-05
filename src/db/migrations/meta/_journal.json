@@ -106,6 +106,48 @@
       "when": 1789900000000,
       "tag": "0014_resume_architect_chat",
       "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1790100000000,
+      "tag": "0015_resume_version_snapshot_identity",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1792800000000,
+      "tag": "0016_career_profile",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1792900000000,
+      "tag": "0017_drop_resume_share_password",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1793000000000,
+      "tag": "0018_skill_coach",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1793100000000,
+      "tag": "0019_coach_load_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1793200000000,
+      "tag": "0020_coach_live_action",
+      "breakpoints": true
     }
   ]
 }

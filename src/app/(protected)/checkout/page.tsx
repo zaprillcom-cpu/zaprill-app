@@ -62,13 +62,13 @@ export default async function CheckoutPage(props: CheckoutPageProps) {
   });
 
   return (
-    <div className="container mx-auto max-w-4xl px-4 py-12">
+    <div className="container mx-auto max-w-4xl px-4 py-6">
       <h1 className="mb-8 text-center font-bold text-3xl">
         Complete your purchase
       </h1>
       <CheckoutForm
-        plan={selectedPlan as any}
-        availablePlans={availablePlans as any}
+        plan={selectedPlan}
+        availablePlans={availablePlans}
         availableCoupons={availableCoupons}
       />
     </div>

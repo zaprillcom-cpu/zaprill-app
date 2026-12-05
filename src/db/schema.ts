@@ -1,5 +1,7 @@
+import { sql } from "drizzle-orm";
 import {
   boolean,
+  date,
   index,
   integer,
   jsonb,
@@ -35,6 +37,52 @@ export const onboardingStatusEnum = pgEnum("onboarding_status", [
   "not_started",
   "in_progress",
   "completed",
+]);
+
+/** Who the member is today. Colleges are not a segment. */
+export const careerSegmentEnum = pgEnum("career_segment", [
+  "student",
+  "fresher",
+  "professional",
+]);
+
+export const careerSkillLevelEnum = pgEnum("career_skill_level", [
+  "unspecified",
+  "beginner",
+  "intermediate",
+  "advanced",
+  "expert",
+]);
+
+/** How a child row entered the career profile. */
+export const careerRecordSourceEnum = pgEnum("career_record_source", [
+  "resume",
+  "self_reported",
+]);
+
+export const careerEmploymentTypeEnum = pgEnum("career_employment_type", [
+  "internship",
+  "full_time",
+  "part_time",
+  "contract",
+  "freelance",
+  "apprenticeship",
+  "other",
+]);
+
+export const careerPayPeriodEnum = pgEnum("career_pay_period", [
+  "monthly",
+  "annual",
+]);
+
+export const careerTargetSeniorityEnum = pgEnum("career_target_seniority", [
+  "intern",
+  "fresher",
+  "junior",
+  "mid",
+  "senior",
+  "lead",
+  "unspecified",
 ]);
 
 export const resourceTypeEnum = pgEnum("resource_type", [
@@ -155,40 +203,224 @@ export const userProfile = pgTable("user_profile", {
 });
 
 /**
+ * Shared career profile. One row per user.
+ * Resume Builder and Skill Coach read and write this aggregate.
+ * Resume JSON stays the document; this is the person.
+ * Current and expected pay are stored as entered, plus a normalized annual INR figure.
+ * `user_profile.current_salary` mirrors the annual current figure.
+ */
+export const careerProfile = pgTable("career_profile", {
+  id: text("id").primaryKey(),
+  userId: text("user_id")
+    .notNull()
+    .unique()
+    .references(() => user.id, { onDelete: "cascade" }),
+  segment: careerSegmentEnum("segment"),
+  headline: text("headline"),
+  city: text("city"),
+  region: text("region"),
+  countryCode: text("country_code").notNull().default("IN"),
+  currentPayPeriod: careerPayPeriodEnum("current_pay_period")
+    .notNull()
+    .default("annual"),
+  /** Amount in `currentPayPeriod` units. Null when unset. */
+  currentPayInr: integer("current_pay_inr"),
+  /** Canonical annual whole INR. Monthly stipend times 12, or the annual amount. */
+  currentSalaryInr: integer("current_salary_inr"),
+  expectedPayPeriod: careerPayPeriodEnum("expected_pay_period")
+    .notNull()
+    .default("annual"),
+  expectedMinInr: integer("expected_min_inr"),
+  expectedMaxInr: integer("expected_max_inr"),
+  expectedMinAnnualInr: integer("expected_min_annual_inr"),
+  expectedMaxAnnualInr: integer("expected_max_annual_inr"),
+  /** Whole months. The API exposes years with one decimal. */
+  experienceMonths: integer("experience_months"),
+  noticePeriodDays: integer("notice_period_days"),
+  openToRelocate: boolean("open_to_relocate").notNull().default(false),
+  /**
+   * Per-field provenance. Keys are CareerFieldKey.
+   * `self_reported` is not overwritten by resume sync.
+   */
+  fieldSources: jsonb("field_sources")
+    .$type<Record<string, string>>()
+    .notNull()
+    .default({}),
+  derivedFromResumeId: text("derived_from_resume_id").references(
+    () => resume.id,
+    { onDelete: "set null" },
+  ),
+  lastDerivedAt: timestamp("last_derived_at"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+export const careerAcademic = pgTable(
+  "career_academic",
+  {
+    id: text("id").primaryKey(),
+    careerProfileId: text("career_profile_id")
+      .notNull()
+      .references(() => careerProfile.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    institution: text("institution").notNull(),
+    studyType: text("study_type"),
+    area: text("area"),
+    startDate: text("start_date"),
+    endDate: text("end_date"),
+    score: text("score"),
+    isCurrent: boolean("is_current").notNull().default(false),
+    source: careerRecordSourceEnum("source").notNull().default("resume"),
+    sourceItemId: text("source_item_id"),
+    sortOrder: integer("sort_order").notNull().default(0),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  },
+  (t) => [index("career_academic_user_id_idx").on(t.userId)],
+);
+
+export const careerExperience = pgTable(
+  "career_experience",
+  {
+    id: text("id").primaryKey(),
+    careerProfileId: text("career_profile_id")
+      .notNull()
+      .references(() => careerProfile.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    company: text("company").notNull(),
+    title: text("title").notNull(),
+    location: text("location"),
+    employmentType: careerEmploymentTypeEnum("employment_type")
+      .notNull()
+      .default("full_time"),
+    startDate: text("start_date"),
+    endDate: text("end_date"),
+    isCurrent: boolean("is_current").notNull().default(false),
+    summary: text("summary"),
+    highlights: jsonb("highlights").$type<string[]>().notNull().default([]),
+    source: careerRecordSourceEnum("source").notNull().default("resume"),
+    sourceItemId: text("source_item_id"),
+    sortOrder: integer("sort_order").notNull().default(0),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  },
+  (t) => [index("career_experience_user_id_idx").on(t.userId)],
+);
+
+export const careerSkill = pgTable(
+  "career_skill",
+  {
+    id: text("id").primaryKey(),
+    careerProfileId: text("career_profile_id")
+      .notNull()
+      .references(() => careerProfile.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    normalizedName: text("normalized_name").notNull(),
+    category: skillCategoryEnum("category").notNull().default("other"),
+    level: careerSkillLevelEnum("level").notNull().default("unspecified"),
+    /** True only after an explicit level edit. Evidence and verification do not set this. */
+    levelLocked: boolean("level_locked").notNull().default(false),
+    evidence: jsonb("evidence")
+      .$type<
+        {
+          kind: string;
+          label: string;
+          refId?: string;
+          score?: number;
+          verifiedAt?: string;
+        }[]
+      >()
+      .notNull()
+      .default([]),
+    source: careerRecordSourceEnum("source").notNull().default("resume"),
+    sortOrder: integer("sort_order").notNull().default(0),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("career_skill_user_name_uidx").on(t.userId, t.normalizedName),
+    index("career_skill_user_id_idx").on(t.userId),
+  ],
+);
+
+export const careerTargetRole = pgTable(
+  "career_target_role",
+  {
+    id: text("id").primaryKey(),
+    careerProfileId: text("career_profile_id")
+      .notNull()
+      .references(() => careerProfile.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    normalizedTitle: text("normalized_title").notNull(),
+    seniority: careerTargetSeniorityEnum("seniority")
+      .notNull()
+      .default("unspecified"),
+    isPrimary: boolean("is_primary").notNull().default(false),
+    source: careerRecordSourceEnum("source").notNull().default("resume"),
+    sortOrder: integer("sort_order").notNull().default(0),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("career_target_role_user_title_uidx").on(
+      t.userId,
+      t.normalizedTitle,
+    ),
+    index("career_target_role_user_id_idx").on(t.userId),
+  ],
+);
+
+/**
  * Stores each resume analysis run for a user.
  * The heavy JSON blobs (jobs, skillGaps, roadmap) are stored as jsonb
  * for efficient querying without over-normalising.
  */
-export const resumeAnalysis = pgTable("resume_analysis", {
-  id: text("id").primaryKey(), // nanoid / cuid
-  userId: text("user_id")
-    .notNull()
-    .references(() => user.id, { onDelete: "cascade" }),
+export const resumeAnalysis = pgTable(
+  "resume_analysis",
+  {
+    id: text("id").primaryKey(), // nanoid / cuid
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
 
-  // Parsed resume snapshot
-  resumeName: text("resume_name"), // candidate's name from resume
-  resumeEmail: text("resume_email"),
-  resumePhone: text("resume_phone"),
-  resumeLocation: text("resume_location"),
-  resumeSkills: text("resume_skills").array().default([]), // flat skill list for indexed search
-  inferredJobTitles: text("inferred_job_titles").array().default([]),
-  resumeRaw: jsonb("resume_raw"), // full ResumeData object
+    // Parsed resume snapshot
+    resumeName: text("resume_name"), // candidate's name from resume
+    resumeEmail: text("resume_email"),
+    resumePhone: text("resume_phone"),
+    resumeLocation: text("resume_location"),
+    resumeSkills: text("resume_skills").array().default([]), // flat skill list for indexed search
+    inferredJobTitles: text("inferred_job_titles").array().default([]),
+    resumeRaw: jsonb("resume_raw"), // full ResumeData object
 
-  // Analysis results
-  jobs: jsonb("jobs").default([]), // JobMatch[]
-  skillGaps: jsonb("skill_gaps").default([]), // SkillGap[]
-  roadmap: jsonb("roadmap").default([]), // RoadmapItem[]
-  advice: text("advice"), // AI Advice
+    // Analysis results
+    jobs: jsonb("jobs").default([]), // JobMatch[]
+    skillGaps: jsonb("skill_gaps").default([]), // SkillGap[]
+    roadmap: jsonb("roadmap").default([]), // RoadmapItem[]
+    advice: text("advice"), // AI Advice
 
-  // Meta
-  searchLocation: text("search_location"), // location used for job search
-  totalJobsFound: integer("total_jobs_found").default(0),
-  topMatchScore: integer("top_match_score").default(0), // 0-100
-  avgMatchScore: integer("avg_match_score").default(0), // 0-100
+    // Meta
+    searchLocation: text("search_location"), // location used for job search
+    totalJobsFound: integer("total_jobs_found").default(0),
+    topMatchScore: integer("top_match_score").default(0), // 0-100
+    avgMatchScore: integer("avg_match_score").default(0), // 0-100
 
-  createdAt: timestamp("created_at").notNull().defaultNow(),
-  updatedAt: timestamp("updated_at").notNull().defaultNow(),
-});
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  },
+  (t) => [
+    index("resume_analysis_user_created_idx").on(t.userId, t.createdAt.desc()),
+  ],
+);
 
 /**
  * Jobs that a user explicitly saved/bookmarked.
@@ -569,8 +801,9 @@ export const resume = pgTable(
 
     // Stats
     version: integer("version").notNull().default(1),
+    // Public access is the unguessable slug while is_public is on.
+    // share_password was never written; migration 0017 drops the column.
     isPublic: boolean("is_public").notNull().default(false),
-    sharePassword: text("share_password"), // bcrypt hash, null = no password
     viewCount: integer("view_count").notNull().default(0),
     downloadCount: integer("download_count").notNull().default(0),
     lastAtsScore: integer("last_ats_score"), // cached ATS score (0-100)
@@ -606,6 +839,11 @@ export const resumeVersion = pgTable(
     version: integer("version").notNull(),
     data: jsonb("data").notNull(),
     metadata: jsonb("metadata").notNull(),
+    // Identity captured with the snapshot. Null on rows written before these
+    // columns existed; restore then leaves the live template, title, and industry.
+    templateSlug: text("template_slug"),
+    title: text("title"),
+    industry: text("industry"),
     changeDescription: text("change_description"),
     createdAt: timestamp("created_at").notNull().defaultNow(),
   },
@@ -672,6 +910,11 @@ export const aiActionEnum = pgEnum("ai_action", [
   "ats_scan",
   "resume_roast",
   "resume_chat",
+  "coach_plan",
+  "coach_tutor",
+  "coach_practice",
+  "coach_mock",
+  "coach_live",
 ]);
 
 /**
@@ -699,6 +942,9 @@ export const aiUsageLog = pgTable(
     promptTokens: integer("prompt_tokens").notNull().default(0),
     completionTokens: integer("completion_tokens").notNull().default(0),
     totalTokens: integer("total_tokens").notNull().default(0),
+    // Already included in completion_tokens for this provider. Stored so the
+    // reasoning share is visible. Do not add it again when pricing the call.
+    reasoningTokens: integer("reasoning_tokens").notNull().default(0),
     // Estimated USD cost computed at write-time from the model rate table.
     // Null when the model is unknown / cost cannot be computed.
     costUsd: numeric("cost_usd", { precision: 12, scale: 8 }),
@@ -992,5 +1238,194 @@ export const referralRewards = pgTable(
     index("referral_rewards_referral_id_idx").on(t.referralId),
     index("referral_rewards_recipient_user_id_idx").on(t.recipientUserId),
     index("referral_rewards_commission_status_idx").on(t.commissionStatus),
+  ],
+);
+
+// ─────────────────────────────────────────────────
+// Skill Coach
+// Status columns are text so tier and product changes do not need new enums.
+// ─────────────────────────────────────────────────
+
+export const coachProgram = pgTable(
+  "coach_program",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    roleKey: text("role_key").notNull(),
+    roleTitle: text("role_title").notNull(),
+    status: text("status").notNull().default("active"),
+    advice: text("advice"),
+    sourceAnalysisId: text("source_analysis_id").references(
+      () => resumeAnalysis.id,
+      { onDelete: "set null" },
+    ),
+    gapFingerprint: text("gap_fingerprint"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("coach_program_active_role_uidx")
+      .on(t.userId, t.roleKey)
+      .where(sql`${t.status} = 'active'`),
+    index("coach_program_user_id_idx").on(t.userId),
+  ],
+);
+
+export const coachPlan = pgTable(
+  "coach_plan",
+  {
+    id: text("id").primaryKey(),
+    programId: text("program_id")
+      .notNull()
+      .references(() => coachProgram.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    skillKey: text("skill_key").notNull(),
+    displayName: text("display_name").notNull(),
+    priority: text("priority").notNull().default("medium"),
+    category: text("category").notNull().default("other"),
+    status: text("status").notNull().default("active"),
+    outline: jsonb("outline").notNull().default({}),
+    outlineSource: text("outline_source").notNull().default("gap_roadmap"),
+    gapEvidence: jsonb("gap_evidence").notNull().default({}),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("coach_plan_program_skill_uidx").on(t.programId, t.skillKey),
+    index("coach_plan_user_id_idx").on(t.userId),
+  ],
+);
+
+export const coachProgress = pgTable(
+  "coach_progress",
+  {
+    planId: text("plan_id")
+      .primaryKey()
+      .references(() => coachPlan.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    state: text("state").notNull().default("not_started"),
+    currentModuleKey: text("current_module_key"),
+    tasksAttempted: integer("tasks_attempted").notNull().default(0),
+    tasksPassed: integer("tasks_passed").notNull().default(0),
+    lastSessionAt: timestamp("last_session_at"),
+    masteryScore: integer("mastery_score"),
+  },
+  (t) => [index("coach_progress_user_id_idx").on(t.userId)],
+);
+
+export const coachOutlineCache = pgTable(
+  "coach_outline_cache",
+  {
+    skillKey: text("skill_key").notNull(),
+    segment: text("segment").notNull(),
+    outline: jsonb("outline").notNull(),
+    model: text("model").notNull(),
+    generatedAt: timestamp("generated_at").notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("coach_outline_cache_skill_segment_uidx").on(
+      t.skillKey,
+      t.segment,
+    ),
+  ],
+);
+
+export const coachSession = pgTable(
+  "coach_session",
+  {
+    id: text("id").primaryKey(),
+    planId: text("plan_id")
+      .notNull()
+      .references(() => coachPlan.id, { onDelete: "cascade" }),
+    programId: text("program_id")
+      .notNull()
+      .references(() => coachProgram.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    kind: text("kind").notNull(),
+    status: text("status").notNull().default("active"),
+    messages: jsonb("messages").notNull().default([]),
+    summary: text("summary"),
+    moduleKey: text("module_key"),
+    turnCount: integer("turn_count").notNull().default(0),
+    startedAt: timestamp("started_at").notNull().defaultNow(),
+    endedAt: timestamp("ended_at"),
+  },
+  (t) => [
+    index("coach_session_plan_id_idx").on(t.planId),
+    index("coach_session_user_id_idx").on(t.userId),
+  ],
+);
+
+export const coachTask = pgTable(
+  "coach_task",
+  {
+    id: text("id").primaryKey(),
+    planId: text("plan_id")
+      .notNull()
+      .references(() => coachPlan.id, { onDelete: "cascade" }),
+    moduleKey: text("module_key"),
+    kind: text("kind").notNull(),
+    prompt: text("prompt").notNull(),
+    rubric: jsonb("rubric").notNull().default({}),
+    resourceId: text("resource_id").references(() => learningResources.id, {
+      onDelete: "set null",
+    }),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+  },
+  (t) => [index("coach_task_plan_id_idx").on(t.planId)],
+);
+
+export const coachAttempt = pgTable(
+  "coach_attempt",
+  {
+    id: text("id").primaryKey(),
+    taskId: text("task_id")
+      .notNull()
+      .references(() => coachTask.id, { onDelete: "cascade" }),
+    sessionId: text("session_id").references(() => coachSession.id, {
+      onDelete: "set null",
+    }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    answer: text("answer").notNull(),
+    score: integer("score"),
+    feedback: text("feedback"),
+    passed: boolean("passed").notNull().default(false),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+  },
+  (t) => [
+    index("coach_attempt_task_id_idx").on(t.taskId),
+    index("coach_attempt_user_id_idx").on(t.userId),
+  ],
+);
+
+export const coachPeriodUsage = pgTable(
+  "coach_period_usage",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    periodKind: text("period_kind").notNull(),
+    periodStart: date("period_start").notNull(),
+    tutorTurns: integer("tutor_turns").notNull().default(0),
+    practiceGrades: integer("practice_grades").notNull().default(0),
+    mockSessions: integer("mock_sessions").notNull().default(0),
+    spendPaise: integer("spend_paise").notNull().default(0),
+  },
+  (t) => [
+    uniqueIndex("coach_period_usage_pk").on(
+      t.userId,
+      t.periodKind,
+      t.periodStart,
+    ),
   ],
 );

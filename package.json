@@ -10,11 +10,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "biome check",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "tsx --test src/lib/career/derive.test.ts src/lib/career/pay.test.ts src/lib/career/score.test.ts src/lib/career/market.test.ts src/lib/career/next-steps.test.ts src/components/intelligence/intelligence-insights.test.tsx src/lib/resume-knowledge/rules.test.ts src/lib/resume/resume-owner-fixes.test.ts src/services/coach/policy.test.ts src/services/coach/provider-schema.test.ts src/lib/app-nav.test.ts src/components/app/page-header.test.tsx src/components/app/app-chrome.test.ts src/lib/speech/fallback.test.ts src/lib/speech/sarvam.test.ts src/components/coach/tutor-ui.test.tsx src/components/coach/voice/use-coach-speech.test.tsx src/components/coach/coach-workspace.test.tsx src/components/intelligence/home-metrics.test.ts src/components/intelligence/career-file-editors.test.tsx src/components/intelligence/home-board.test.tsx src/lib/home-entry.test.ts src/components/intelligence/intelligence-redirect.test.ts src/services/coach/tutor-messages.test.ts src/services/coach/skill-coach-core.test.ts src/lib/agents/skill-coach-agent.test.ts src/services/coach/tutor-chat.test.ts src/components/coach/tutor-parts.test.tsx src/services/coach/live-session.test.ts src/components/coach/live-phase.test.ts src/services/ai/admin-usage.test.ts src/app/hq/billing/_components/ai-usage-panel.test.tsx",
     "format": "biome format --write",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
     "db:push": "drizzle-kit push",
+    "db:backfill-log": "tsx scripts/backfill-migrations.ts",
     "db:test-user": "tsx src/scripts/create-test-user.ts",
     "db:seed-plans": "tsx src/scripts/seed-plans.ts",
     "prepare": "git config core.hooksPath .githooks",
@@ -27,7 +30,6 @@
     "test:e2e:visual:update": "npm run test:visual:update --prefix e2e"
   },
   "dependencies": {
-    "@ai-sdk/google": "^4.0.76",
     "@ai-sdk/openai": "^4.0.71",
     "@ai-sdk/react": "^4.0.110",
     "@base-ui/react": "^1.4.1",

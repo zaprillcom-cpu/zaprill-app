@@ -1,79 +1,79 @@
-# Graph Report - workspace  (2026-09-20)
+# Graph Report - workspace  (2026-10-23)
 
 ## Corpus Check
-- 367 files · ~241,978 words
+- 426 files · ~282,043 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 14 file(s) not represented in the graph (top: (none) 4, .woff2 3, .mdc 2)
+- Unclassified: 14 file(s) not represented in the graph (top: (none) 4, .woff2 3, .ico 2)
 
 ## Summary
-- 2528 nodes · 6712 edges · 180 communities (115 shown, 65 thin omitted)
-- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 440 edges (avg confidence: 0.96)
+- 2926 nodes · 9112 edges · 165 communities (111 shown, 54 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 440 edges (avg confidence: 0.95)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `99048bf8`
+- Built from commit: `a248a8fa`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - cn
-- next
+- sanitize.ts
 - dependencies
-- PreviewPanel.tsx
-- [id]/page.tsx
+- ResumeData
+- schema.ts
 - referral.service.ts
-- Auth Library (@/lib/auth)
-- Resume Editor
-- coupons-content.tsx
+- ats-score/route.ts
+- ErrorBoundary
+- VersionHistorySheet.tsx
 - analytics.ts
-- analyze/page.tsx
+- JobCard.tsx
 - sidebar.tsx
 - Resend
-- What You Must Do When Invoked
-- r/route.ts
-- app-settings.ts
+- (protected)/billing/page.tsx
+- data-table.tsx
+- sign-up/page.tsx
 - biome.json
 - user
-- schema.ts
+- lib/auth.ts
+- coupons-content.tsx
 - resumes/page.tsx
-- types/resume.ts
 - package.json
-- utils.ts
+- derive.ts
 - Resume Architect — Implementation Plan
-- checkout/route.ts
-- admin-header.tsx
+- webhook.service.ts
+- ResumeArchitectChat.tsx
 - Neon Serverless Postgres
 - Neon Serverless Postgres
 - components.json
-- resumeSlice
-- ResumeArchitectChat.tsx
-- app/page.tsx
-- sanitize.ts
-- 04-production-hardening.spec.ts
-- helpers/audit.ts
+- requireApiUserId
+- review.ts
+- nanoid
+- normalizeCareerKey
+- checkout/route.ts
+- getCareerProfile
 - architect.service.ts
 - 🌍 World-Class Multi-Industry Resume Architect — Complete Implementation Plan for Claude Opus 4.7
 - onboarding/page.tsx
-- Architecture Guidelines
+- validations/career-profile.ts
 - PHASE 9: KEY EDGE CASES & ERROR HANDLING
-- lucide-react
-- AnalyzePageContent (Main Analysis Engine)
-- chat/route.ts
+- react
+- billing.ts
+- jobs/page.tsx
 - PHASE 13: STEP-BY-STEP IMPLEMENTATION ORDER
-- data-table.tsx
-- billing-invoice-table.tsx
+- career-profile.service.ts
+- invoice-email.ts
 - PHASE 7: AI-POWERED FEATURES
 - Root Layout
 - Resume Builder Actual Implementation Plan
-- react
+- intelligence-dashboard.tsx
 - scripts
-- pool.ts
+- types/resume.ts
 - PHASE 3: RESUME EDITOR & FORM BUILDER
-- motion
-- sign-up/page.tsx
+- Input
+- subscription.service.ts
 - compilerOptions
 - Google Analytics 4
-- (protected)/billing/page.tsx
+- cashfree.ts
 - resume-editor.ts
 - PHASE 5: PDF GENERATION STRATEGY (DUAL-ENGINE)
 - PHASE 2: TEMPLATE SYSTEM ARCHITECTURE
@@ -83,23 +83,23 @@
 - PHASE 10: USER EXPERIENCE & TOOLTIPS
 - README.md
 - useAuth
-- analyze-gaps/route.ts
-- history/page.tsx
-- password-input.tsx
-- migrate.ts
+- auth
+- admin-header.tsx
+- app/layout.tsx
+- versions/route.ts
 - PHASE 0: PRE-IMPLEMENTATION PREPARATION
 - PHASE 8: INDUSTRY-SPECIFIC SMART DEFAULTS
 - AdminHeader â€” HQ top bar with breadcrumb nav, search, notifications, user menu
 - seed-plans.ts
-- app-shell.tsx
-- search-jobs/route.ts
-- file-upload.tsx
+- analyze/page.tsx
+- next
+- api/referrals/route.ts
 - job_titles
-- user-actions-client.tsx
-- LearningRoadmap.tsx
-- (auth)/layout.tsx
+- invoice.service.ts
+- types/index.ts
+- normalizeResumeData
 - GitHub project method (mandatory)
-- scripts
+- [slug]/route.ts
 - devDependencies
 - chart.tsx
 - sendMail
@@ -107,15 +107,15 @@
 - DataTable â€” Generic admin data table with sort/filter/paginate/export capabilities
 - POST /api/referrals/claim
 - saveToLocal
-- actions.ts
-- ats-score/route.ts
-- RichTextEditor.tsx
+- pool.ts
+- JobFilters â€” Advanced job filter panel (title, city, work type, emp type, match score, salary)
+- resume-owner-fixes.test.ts
 - analytics/route.ts
 - job-titles.ts
 - validations/resume.ts
 - Adzuna API
 - Quick Reference
-- CouponsContent
+- SkillGapPanel.tsx
 - File Document Icon (SVG)
 - Application Logo (Branding Asset)
 - Next.js Logotype Brand Asset
@@ -149,76 +149,59 @@
 - setSettingValue
 - saveCompanySettings
 - getBaseUrl
-- CompanySettings
-- ReferralSettings
-- JobEventParams
-- ResumeFileParams
-- ResumeParseSuccessParams
-- AppSettingKey
-- APP_SETTING_KEYS
+- LearningRoadmap.tsx
+- WebhookService
+- draft-recovery.ts
 - MOBILE_BREAKPOINT
-- GA_MEASUREMENT_ID
 - STORAGE_KEY
-- invoices/route.ts
+- auth-cookie-domain.ts
 - UI/UX Pro Max - Design Intelligence
 - compilerOptions
-- inference.ts
-- ProfileReview â€” Post-parse profile editor for skills, job titles, and experience before analysis
-- ResumeEditorPage
+- Billing Retry API (POST /api/billing/retry)
 - Frontend Design
-- generate-report.ts
-- ResumeData
+- backfill-migrations.ts
+- updateCareerProfile
 - Pre-Delivery Checklist
 - How to Use This Skill
-- @playwright/test
-- ResumeScannerLoader.tsx
-- ErrorBoundary
+- actions.ts
+- r/route.ts
 - Common Rules for Professional UI
 - Example Workflow
-- ResumeScanResults.tsx
-- resend
-- PlansContent
-- ResourcesContent
-- ReferralsPage
-- ReferralPanel
+- nanoid
+- FileUpload
+- Migrations
 - Tips for Better Results
 - When to Apply
-- hackClubClient.ts
-- rules/graphify.md
-- workflows/graphify.md
-- pre-commit
 - test-result.js
 - MemeLoader â€” Playful loading screen with animated GIFs during job search/analysis
 - DELETE /api/billing/subscription
 - { signIn, signOut, signUp, useSession, getSession }
-- drizzle.config.ts
 - get-refresh-token.js
-- GITHUB_PROJECT.md
 - app_settings
 
 ## God Nodes (most connected - your core abstractions)
-1. `cn()` - 223 edges
-2. `react` - 129 edges
-3. `lucide-react` - 104 edges
-4. `next` - 95 edges
-5. `Button()` - 78 edges
-6. `drizzle-orm` - 60 edges
-7. `Card()` - 57 edges
-8. `db` - 57 edges
-9. `CardContent()` - 55 edges
-10. `auth` - 55 edges
+1. `cn()` - 226 edges
+2. `Button()` - 166 edges
+3. `react` - 135 edges
+4. `Card()` - 118 edges
+5. `CardContent()` - 113 edges
+6. `next` - 111 edges
+7. `lucide-react` - 109 edges
+8. `Badge()` - 70 edges
+9. `Input()` - 70 edges
+10. `CardHeader()` - 67 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Interaction (App)` --references--> `Button()`  [INFERRED]
   .agents/skills/ui-ux-pro-max/SKILL.md → src/components/ui/button.tsx
-- `Burn-in (after every fix, before moving on)` --references--> `main()`  [INFERRED]
-  .agents/GITHUB_PROJECT.md → e2e/ux-audit/generate-report.ts
-- `Required workflow` --references--> `main()`  [INFERRED]
-  .agents/GITHUB_PROJECT.md → e2e/ux-audit/generate-report.ts
-- `Root Layout` --references--> `shadcn/ui Design System`  [INFERRED]
-  src/app/layout.tsx → diff.txt
-- `404 Not Found Page` --references--> `shadcn/ui Design System`  [INFERRED]
-  src/app/not-found.tsx → diff.txt
+- `10. Open questions` --references--> `recordVerifiedSkill()`  [INFERRED]
+  docs/skill-coach.md → src/services/career/career-profile.service.ts
+- `D — Verified skill. Partial. Signature changed.` --references--> `recordVerifiedSkill()`  [INFERRED]
+  docs/skill-coach.md → src/services/career/career-profile.service.ts
+- `Phase 0 — this document` --references--> `recordVerifiedSkill()`  [INFERRED]
+  docs/skill-coach.md → src/services/career/career-profile.service.ts
+- `4.2 `coach_plan`` --references--> `RoadmapItem`  [INFERRED]
+  docs/skill-coach.md → src/types/index.ts
 
 ## Import Cycles
 - None detected.
@@ -227,123 +210,119 @@
 - **Dual-Layer Authentication Guard** — src_proxy_middleware, src_app_auth_layout, better_auth [EXTRACTED 1.00]
 - **Neon PostgreSQL Infrastructure Setup** — neon_db, drizzle_config, scratch_test_neon_script [INFERRED 0.75]
 - **Resume Builder Architecture Triad** — resume_builder_architecture, resume_data_schema, template_system [INFERRED 0.75]
-- **Resume Template System** — CreativePortfolioTemplate, ExecutiveProTemplate, MinimalistTemplate, ModernSplitTemplate, TechStackTemplate [INFERRED]
-- **Dialog Primitives Duo** — AlertDialog, Dialog [INFERRED]
-- **External Specialized Library Consumers** — Chart, FileUpload [INFERRED]
-- **Composition Over Primitives** — InputGroup, Command [INFERRED]
-- **Inline Conditional Rendering Pattern** — ModernSplitTemplate, TechStackTemplate [INFERRED]
-- **sectionRenderers Pattern** — CreativePortfolioTemplate, ExecutiveProTemplate, MinimalistTemplate [INFERRED]
-- **class-variance-authority Consumers** — Button, Badge, InputGroup, Field [INFERRED]
-- **@base-ui/react Primitive Consumers** — AlertDialog, Avatar, Button, Checkbox, Dialog, DropdownMenu, Input [INFERRED]
-- **Subscription Plan Tiers** — seed_plans_ts, subscription_plans, subscription_service_ts, billing_types_ts [INFERRED]
-- **Resume Type System** — resume_types_ts, resume_data_default, resume_metadata_default, inferred_job_titles_field, resume_slice_ts, index_types_ts [INFERRED]
-- **Referral System Full Flow** — referral_service_ts, webhook_service_ts, coupon_service_ts, app_settings_lib, billing_utils_lib, nanoid, drizzle_orm [INFERRED]
-- **Database Seeding Pipeline** — seed_job_titles_ts, seed_plans_ts, subscription_plans, title_normalizer_lib, drizzle_orm, neon_db, nanoid [INFERRED]
-- **Redux State Architecture** — store_ts, auth_slice_ts, resume_slice_ts, providers_tsx, redux_toolkit, auth_types_ts, resume_types_ts [INFERRED]
-- **Billing Module Dependency Chain** — webhook_service_ts, invoice_service_ts, payment_service_ts, subscription_service_ts, coupon_service_ts, referral_service_ts, billing_utils_lib, billing_types_ts, cashfree [INFERRED]
-- **AI Usage Cost Tracking** — usage_service_ts, model_rates_table, drizzle_orm, nanoid [INFERRED]
+- **Resume Template System** — src_components_resume_templates_creativeportfoliotemplate, src_components_resume_templates_executiveprotemplate, src_components_resume_templates_minimalisttemplate, src_components_resume_templates_modernsplittemplate, src_components_resume_templates_techstacktemplate [INFERRED]
+- **Dialog Primitives Duo** — AlertDialog, src_components_ui_dialog [INFERRED]
+- **External Specialized Library Consumers** — src_components_ui_chart, FileUpload [INFERRED]
+- **Composition Over Primitives** — InputGroup, src_components_ui_command [INFERRED]
+- **Inline Conditional Rendering Pattern** — src_components_resume_templates_modernsplittemplate, src_components_resume_templates_techstacktemplate [INFERRED]
+- **sectionRenderers Pattern** — src_components_resume_templates_creativeportfoliotemplate, src_components_resume_templates_executiveprotemplate, src_components_resume_templates_minimalisttemplate [INFERRED]
+- **class-variance-authority Consumers** — src_components_ui_button, src_components_ui_badge, InputGroup, src_components_ui_field [INFERRED]
+- **@base-ui/react Primitive Consumers** — AlertDialog, src_components_ui_avatar, src_components_ui_button, src_components_ui_checkbox, src_components_ui_dialog, DropdownMenu, src_components_ui_input [INFERRED]
+- **Subscription Plan Tiers** — src_scripts_seed_plans_ts, subscription_plans, src_services_billing_subscription_service_ts, src_types_billing_types_ts [INFERRED]
+- **Resume Type System** — src_types_resume_types_ts, resume_data_default, resume_metadata_default, inferred_job_titles_field, src_store_resumeslice_resumeslice, src_types_index_types_ts [INFERRED]
+- **Referral System Full Flow** — src_services_billing_referral_service_ts, src_services_billing_webhook_service_ts, src_services_billing_coupon_service_ts, app_settings_lib, billing_utils_lib, nanoid, drizzle_orm [INFERRED]
+- **Database Seeding Pipeline** — src_scripts_seed_job_titles_ts, src_scripts_seed_plans_ts, subscription_plans, title_normalizer_lib, drizzle_orm, neon_db, nanoid [INFERRED]
+- **Redux State Architecture** — src_store_store_ts, src_store_authslice_authslice, src_store_resumeslice_resumeslice, src_providers_providers_tsx, redux_toolkit, src_types_auth_authstate, src_types_resume_types_ts [INFERRED]
+- **Billing Module Dependency Chain** — src_services_billing_webhook_service_ts, src_services_billing_invoice_service_ts, src_services_billing_payment_service_ts, src_services_billing_subscription_service_ts, src_services_billing_coupon_service_ts, src_services_billing_referral_service_ts, billing_utils_lib, src_types_billing_types_ts, cashfree [INFERRED]
+- **AI Usage Cost Tracking** — src_services_ai_usage_service_ts, model_rates_table, drizzle_orm, nanoid [INFERRED]
 
-## Communities (180 total, 65 thin omitted)
+## Communities (165 total, 54 thin omitted)
 
 ### Community 0 - "cn"
-Cohesion: 0.07
-Nodes (46): cmdk, INDIA_CITIES, LocationCombobox(), LocationComboboxProps, CardAction(), Command(), CommandDialog(), CommandEmpty() (+38 more)
+Cohesion: 0.08
+Nodes (48): INDIA_CITIES, LocationCombobox(), LocationComboboxProps, BreadcrumbEllipsis(), CardAction(), Command(), CommandEmpty(), CommandGroup() (+40 more)
 
-### Community 1 - "next"
-Cohesion: 0.05
-Nodes (50): Job Visit DB Table (jobVisit), Resume Analysis DB Table (resumeAnalysis), drizzle-orm, nanoid, next, ALLOWED_TABLES, GET(), resend (+42 more)
+### Community 1 - "sanitize.ts"
+Cohesion: 0.06
+Nodes (54): 5.4 Cost model, maxDuration, POST(), RequestSchema, RouteParams, maxDuration, MODEL, POST() (+46 more)
 
 ### Community 2 - "dependencies"
 Cohesion: 0.04
-Nodes (57): dependencies, ai, @ai-sdk/google, @ai-sdk/openai, @ai-sdk/react, @base-ui/react, better-auth, cashfree-pg (+49 more)
+Nodes (56): dependencies, ai, @ai-sdk/openai, @ai-sdk/react, @base-ui/react, better-auth, cashfree-pg, class-variance-authority (+48 more)
 
-### Community 3 - "PreviewPanel.tsx"
-Cohesion: 0.25
-Nodes (22): @tabler/icons-react, TEMPLATE_COMPONENTS, PreviewPanel(), TEMPLATE_COMPONENTS, usePageCount(), CreativePortfolioTemplate(), ExecutiveProTemplate(), MinimalistTemplate() (+14 more)
+### Community 3 - "ResumeData"
+Cohesion: 0.18
+Nodes (29): ContactItem, DropdownMenu, Template Registry, formatProfileText, getProfileIcon, @tabler/icons-react, HtmlContent(), HtmlContentProps (+21 more)
 
-### Community 4 - "[id]/page.tsx"
-Cohesion: 0.10
-Nodes (59): @dnd-kit/core, @dnd-kit/sortable, @hookform/resolvers, react-hook-form, react-redux, zod, SECTIONS, TOOLS (+51 more)
+### Community 4 - "schema.ts"
+Cohesion: 0.06
+Nodes (33): dynamic, dynamic, account, aiActionEnum, auditLog, billingCycleEnum, billingReasonEnum, careerEmploymentTypeEnum (+25 more)
 
 ### Community 5 - "referral.service.ts"
+Cohesion: 0.11
+Nodes (28): dynamic, GET(), POST(), requireAdmin(), dynamic, POST(), dynamic, GET() (+20 more)
+
+### Community 6 - "ats-score/route.ts"
+Cohesion: 0.24
+Nodes (10): Duplicate Resume API (POST /api/resumes/[id]/duplicate), Enhance Bullet AI API (POST /api/resumes/[id]/ai/enhance), Export Resume API (POST /api/resumes/[id]/export), Restore Version API (POST /api/resumes/[id]/versions/[versionId]/restore), Resume Versions API (GET/POST /api/resumes/[id]/versions), Resume CRUD API (GET/PATCH/DELETE /api/resumes/[id]), Resumes List/Create API (GET/POST /api/resumes), Roast Resume AI API (POST /api/resumes/[id]/ai/roast) (+2 more)
+
+### Community 8 - "VersionHistorySheet.tsx"
 Cohesion: 0.09
-Nodes (36): Referral Service (@/services/billing/referral.service), Referral Claim API (POST /api/referrals/claim), Referral Validate API (GET /api/referrals/validate), dynamic, GET(), POST(), requireAdmin(), dynamic (+28 more)
-
-### Community 6 - "Auth Library (@/lib/auth)"
-Cohesion: 0.09
-Nodes (43): AI Usage Logging Service (@/services/ai/usage.service), app-settings, Auth Library (@/lib/auth), Billing Retry API (POST /api/billing/retry), Billing Subscription API (GET/DELETE /api/billing/subscription), BillingTypes, Billing Utilities (@/lib/billing-utils), Billing Webhook API (POST /api/billing/webhook) (+35 more)
-
-### Community 7 - "Resume Editor"
-Cohesion: 0.07
-Nodes (70): @base-ui/react, @tabler/icons-react, AI Resume Features, POST /api/resumes/{id}/ai/ats-score, POST /api/resumes/{id}/ai/enhance, POST /api/resumes/{id}/ai/roast, POST /api/resumes/{id}/ai/summary, POST /api/resumes/{id}/ai/tailor (+62 more)
-
-### Community 8 - "coupons-content.tsx"
-Cohesion: 0.10
-Nodes (41): POST /api/billing/checkout, POST /api/billing/coupons/validate, @base-ui/react, sonner, EMPTY_FORM, Props, STATUS_VARIANT, EMPTY_FORM (+33 more)
+Nodes (52): AlertDialog, InputGroup, class-variance-authority, ErrorPage(), UserActionsClient(), UserActionsClientProps, CancelSubscriptionButton(), ResumeEditorPage() (+44 more)
 
 ### Community 9 - "analytics.ts"
-Cohesion: 0.14
-Nodes (45): AnalyzePageContent(), AnalyticsProvider(), JobCard(), timeAgo(), buttonVariants, useAnalytics(), clearUserId(), GA_MEASUREMENT_ID (+37 more)
+Cohesion: 0.18
+Nodes (34): AnalyticsProvider(), useAnalytics(), clearUserId(), GA_MEASUREMENT_ID, gtag(), GtagCommand, JobEventParams, ResumeFileParams (+26 more)
 
-### Community 10 - "analyze/page.tsx"
-Cohesion: 0.08
-Nodes (27): TabId, TABS, AnalysisError(), AnalysisErrorProps, JobFilters(), JobFiltersProps, JOB_MEMES, JOB_MESSAGES (+19 more)
+### Community 10 - "JobCard.tsx"
+Cohesion: 0.39
+Nodes (7): JobCard(), timeAgo(), MatchRing(), MatchRingProps, buttonVariants, trackJobApplied(), trackJobCardImpression()
 
 ### Community 11 - "sidebar.tsx"
 Cohesion: 0.10
-Nodes (31): AdminHeader(), AdminSidebar(), items, Sidebar(), SidebarContent(), SidebarContext, SidebarContextProps, SidebarFooter() (+23 more)
+Nodes (41): AdminLayout(), AdminSidebar(), items, AppShell(), AppShellProps, MobileBottomNav(), UserSidebar(), NavUser (+33 more)
 
-### Community 13 - "What You Must Do When Invoked"
+### Community 13 - "(protected)/billing/page.tsx"
+Cohesion: 0.17
+Nodes (13): ClientProvider (Session-User Bridge), db (Drizzle ORM Database), db/schema (Drizzle Tables - plan, subscription, invoice, coupons, userProfile, resume), PricingPlans Component, PrimaryResumePage (Redirect), RenewalReminder(), RenewalReminderProps, metadata (+5 more)
+
+### Community 14 - "data-table.tsx"
+Cohesion: 0.14
+Nodes (32): InvoiceModal (Invoice Detail Dialog), DatabasePage(), BillingInvoiceTable(), billingReasonLabel(), formatInvoiceNumber(), Invoice, InvoiceModal(), StatusIcon() (+24 more)
+
+### Community 15 - "sign-up/page.tsx"
 Cohesion: 0.06
-Nodes (33): For --cluster-only, For git commit hook, For /graphify add, For /graphify explain, For /graphify path, For /graphify query, For native CLAUDE.md integration, For --update (incremental re-extraction) (+25 more)
-
-### Community 14 - "r/route.ts"
-Cohesion: 0.21
-Nodes (9): Learning Resources DB Table (learningResources), Resource Clicks DB Table (resourceClicks), dynamic, GET(), POST(), requireAdmin(), dynamic, learningResources (+1 more)
-
-### Community 15 - "app-settings.ts"
-Cohesion: 0.19
-Nodes (14): dynamic, GET(), POST(), requireAdmin(), dynamic, GET(), appSettings, payment (+6 more)
+Nodes (37): SignInForm (Client Component), SignUpForm (Client Component), GET /api/referrals/validate, auth-client (Better-Auth Client), checkUserExists (Server Action), authSlice (Redux Auth State), @reduxjs/toolkit, checkUserExists() (+29 more)
 
 ### Community 16 - "biome.json"
 Cohesion: 0.06
 Nodes (31): source, assist, actions, next, react, files, ignoreUnknown, includes (+23 more)
 
 ### Community 17 - "user"
-Cohesion: 0.06
-Nodes (45): account, ai_usage_log, audit_log, coupon_usage, coupons, ai_action, billing_cycle, billing_reason (+37 more)
+Cohesion: 0.08
+Nodes (35): account, ai_usage_log, audit_log, coupon_usage, coupons, ai_action, billing_cycle, billing_reason (+27 more)
 
-### Community 18 - "schema.ts"
-Cohesion: 0.06
-Nodes (58): Admin Analytics (GA4) Endpoint, Admin Audit Log Endpoint, Admin Database Browser Endpoint, Admin Emails (Resend) Endpoint, Admin Referrals Management Endpoint, Admin Learning Resources CRUD Endpoint, Admin Settings (Plans & Coupons) Endpoint, Admin Stats (Revenue, AI, Growth) Endpoint (+50 more)
+### Community 18 - "lib/auth.ts"
+Cohesion: 0.08
+Nodes (46): Admin Analytics (GA4) Endpoint, Admin Audit Log Endpoint, Admin Database Browser Endpoint, Admin Emails (Resend) Endpoint, Admin Referrals Management Endpoint, Admin Learning Resources CRUD Endpoint, Admin Settings (Plans & Coupons) Endpoint, Admin Stats (Revenue, AI, Growth) Endpoint (+38 more)
 
-### Community 19 - "resumes/page.tsx"
-Cohesion: 0.09
-Nodes (18): ResumeThumbnail (Template Preview), GET+PATCH+DELETE /api/resumes/[id], POST /api/resumes/[id]/duplicate, POST /api/resumes/[id]/export, resumeSlice (Redux Resume Editor State), Redux Store, Resume Editor Section Forms (Basics, Work, Education, Skills, Projects, etc.), PreviewPanel (Live Resume Preview) (+10 more)
+### Community 19 - "coupons-content.tsx"
+Cohesion: 0.08
+Nodes (51): POST /api/billing/checkout, POST /api/billing/coupons/validate, @base-ui/react, sonner, CouponsContent(), EMPTY_FORM, Props, STATUS_VARIANT (+43 more)
 
-### Community 20 - "types/resume.ts"
-Cohesion: 0.09
-Nodes (28): GENERIC_SKILL_GROUP_NAMES, RESUME_LIMITS, initialState, resumeSlice, TailoredPayload, AtsBreakdown, AtsSuggestion, Industry (+20 more)
+### Community 20 - "resumes/page.tsx"
+Cohesion: 0.08
+Nodes (33): ResumeThumbnail (Template Preview), GET+PATCH+DELETE /api/resumes/[id], POST /api/resumes/[id]/duplicate, POST /api/resumes/[id]/export, resumeSlice (Redux Resume Editor State), Redux Store, PreviewPanel (Live Resume Preview), ResumeEditorPage (Rich Resume Editor) (+25 more)
 
 ### Community 21 - "package.json"
-Cohesion: 0.06
-Nodes (30): engines, node, tsx, name, private, version, @ai-sdk/google, babel-plugin-react-compiler (+22 more)
+Cohesion: 0.05
+Nodes (36): engines, node, tsx, name, private, version, @ai-sdk/react, babel-plugin-react-compiler (+28 more)
 
-### Community 22 - "utils.ts"
-Cohesion: 0.22
-Nodes (10): @tanstack/react-table, RoastDialog(), ScrollArea(), Separator(), Sheet(), SheetContent(), SheetDescription(), SheetHeader() (+2 more)
+### Community 22 - "derive.ts"
+Cohesion: 0.14
+Nodes (33): attachContextualEvidence(), blankToNull(), cleanDate(), countryCode(), deriveAcademics(), deriveCareerDraft(), deriveExperience(), deriveSkills() (+25 more)
 
 ### Community 23 - "Resume Architect — Implementation Plan"
 Cohesion: 0.05
 Nodes (37): API Routes, Architecture Overview, code:block1 (┌───────────────────────────────────────────────────────────), code:block2 (src/), Commit History, Creative Portfolio Template ✅, Dashboard Page (`/resumes`), Database Schema (+29 more)
 
-### Community 24 - "checkout/route.ts"
-Cohesion: 0.06
-Nodes (77): BillingError, Cashfree Client, cashfree-pg, ref_crypto, maxDuration, POST(), POST(), GET() (+69 more)
+### Community 24 - "webhook.service.ts"
+Cohesion: 0.21
+Nodes (19): POST(), GET(), getCompanySettings(), fetchOrderPayments(), redeemCoupon(), attachSubscriptionToInvoice(), getInvoiceByCashfreeOrderId(), markInvoicePaid() (+11 more)
 
-### Community 25 - "admin-header.tsx"
-Cohesion: 0.10
-Nodes (33): MutatePayload, UserRowActions(), UserRowActionsProps, NavbarProps, ThemeToggle(), Avatar(), AvatarBadge(), AvatarFallback() (+25 more)
+### Community 25 - "ResumeArchitectChat.tsx"
+Cohesion: 0.12
+Nodes (29): @tanstack/react-table, applyMutation(), buildColumns(), MutatePayload, TableSkeleton(), User, UsersTable(), AgentMark() (+21 more)
 
 ### Community 26 - "Neon Serverless Postgres"
 Cohesion: 0.08
@@ -357,73 +336,73 @@ Nodes (24): Autoscaling, Branching, Connection Methods & Drivers, Connection Poo
 Cohesion: 0.09
 Nodes (22): aliases, components, hooks, lib, ui, utils, iconLibrary, menuAccent (+14 more)
 
-### Community 29 - "resumeSlice"
-Cohesion: 0.22
-Nodes (13): authSlice, AuthState, CoreTypes, inferred_job_titles, next-themes, Providers, Redux Toolkit, DEFAULT_RESUME_DATA (+5 more)
+### Community 29 - "requireApiUserId"
+Cohesion: 0.23
+Nodes (21): DELETE(), PUT(), DELETE(), PUT(), GET(), PUT(), DELETE(), PUT() (+13 more)
 
-### Community 30 - "ResumeArchitectChat.tsx"
-Cohesion: 0.13
-Nodes (13): @ai-sdk/react, streamdown, use-stick-to-bottom, AgentMark(), ArchitectSession(), isSnapshot(), MessageParts(), ReasoningBlock() (+5 more)
+### Community 30 - "review.ts"
+Cohesion: 0.08
+Nodes (47): CORE_SECTIONS, fieldGuidance(), LAYOUT_RULES, maxPagesFor(), ORDER, regionGuidance(), sectionOrderFor(), stageGuidance() (+39 more)
 
-### Community 31 - "app/page.tsx"
-Cohesion: 0.16
-Nodes (8): HomePage(), formatInr(), UserDashboard(), AnalyzeSkeleton(), DashboardSkeleton(), Navbar(), trackSavedProfileUsed(), src_lib_auth_client_usesession
+### Community 31 - "nanoid"
+Cohesion: 0.10
+Nodes (32): drizzle-orm, nanoid, maxDuration, MODEL, POST(), ResumeSchema, GET(), PATCH() (+24 more)
 
-### Community 32 - "sanitize.ts"
-Cohesion: 0.19
-Nodes (18): clampResumeData(), clampStringList(), escapeHtml(), isBlank(), isBlankAwardItem(), isBlankCertificationItem(), isBlankEducationItem(), isBlankLanguageItem() (+10 more)
+### Community 32 - "normalizeCareerKey"
+Cohesion: 0.06
+Nodes (39): 10. Open questions, 2.1 Student journey, 2.2 Professional journey, 2.3 Shared rules, 2. Product shape, 3.1 Keys Coach stores, 3. Contract check against `d691aea`, 4.1 `coach_program` (+31 more)
 
-### Community 33 - "04-production-hardening.spec.ts"
-Cohesion: 0.22
-Nodes (14): deleteExtraResumes(), ensureResume(), getResume(), listResumes(), patchResume(), resetResumeToBaseline(), ResumeBasics, ResumeData (+6 more)
+### Community 33 - "checkout/route.ts"
+Cohesion: 0.14
+Nodes (20): GET /api/billing/payment-status, POST /api/billing/retry, PaymentStatusPage, maxDuration, POST(), coupons, couponUsage, invoice (+12 more)
 
-### Community 34 - "helpers/audit.ts"
-Cohesion: 0.20
-Nodes (14): CORE_ROUTES, assertPageLoaded(), captureScreen(), countVisibleCTAs(), ensureReportDir(), FINDINGS_FILE, FindingSeverity, getPrimaryHeadings() (+6 more)
+### Community 34 - "getCareerProfile"
+Cohesion: 0.17
+Nodes (23): yearsToMonths(), asEvidence(), asFieldSources(), assertOwned(), CareerProfileError, cleanSources(), ensureCareerProfile(), getCareerProfile() (+15 more)
 
 ### Community 35 - "architect.service.ts"
-Cohesion: 0.19
-Nodes (20): ProfilePage(), resumeChat, createResumeArchitectTools(), listSectionSchema, templateSlugs, visibilitySchema, normalizeResumeData(), normalizeResumeMetadata() (+12 more)
+Cohesion: 0.11
+Nodes (35): ai, @ai-sdk/openai, GET(), maxDuration, POST(), requireResumeOwner(), RouteParams, resumeChat (+27 more)
 
 ### Community 36 - "🌍 World-Class Multi-Industry Resume Architect — Complete Implementation Plan for Claude Opus 4.7"
 Cohesion: 0.11
 Nodes (17): 11.1 Export Formats, 11.2 Public Sharing, 12.1 User Dashboard, 12.2 Duplicate Resume, 14.1 Performance Optimizations, 14.2 Deployment Checklist, 4.1 Architecture, 4.2 Preview Communication (+9 more)
 
 ### Community 37 - "onboarding/page.tsx"
-Cohesion: 0.15
-Nodes (11): POST /api/parse-resume, GET+PATCH /api/profile, POST /api/resumes/[id]/ai/ats-score, GET+POST /api/resumes, ResumeScanResults Component, ResumeScannerLoader Component, AtsResult, OnboardingPage() (+3 more)
+Cohesion: 0.06
+Nodes (42): POST /api/parse-resume, GET+PATCH /api/profile, POST /api/resumes/[id]/ai/ats-score, GET+POST /api/resumes, motion, react-dropzone, ResumeScanResults Component, ResumeScannerLoader Component (+34 more)
 
-### Community 38 - "Architecture Guidelines"
-Cohesion: 0.18
-Nodes (11): 1. Separation of Frontend and Backend, 2. API Routes over Server Actions, 3. Client-Side Data Fetching, 4. When to use Server Components, 5. Security and Validation, 6.1. High-Level System Architecture, 6.2. Database Entity Relationship Diagram (ERD), 6.3. Directory Map & Responsibilities (+3 more)
+### Community 38 - "validations/career-profile.ts"
+Cohesion: 0.08
+Nodes (21): CareerAcademicWrite, careerAcademicWriteSchema, careerDate, CareerExperienceWrite, careerExperienceWriteSchema, CareerProfilePatch, careerProfilePatchSchema, CareerSkillWrite (+13 more)
 
 ### Community 39 - "PHASE 9: KEY EDGE CASES & ERROR HANDLING"
 Cohesion: 0.15
 Nodes (13): 9.10 Mobile/Tablet Responsiveness, 9.11 Skill Database / Autocomplete, 9.12 Import Existing Resume, 9.1 Content Overflow / Multi-Page, 9.2 Data Loss Prevention, 9.3 Rich Text HTML Injection (XSS), 9.4 Large File / Image Handling, 9.5 PDF Generation Timeouts (Serverless) (+5 more)
 
-### Community 40 - "lucide-react"
-Cohesion: 0.08
-Nodes (38): AnalysisError â€” Error screen for rate-limit / analysis failure with upgrade CTA, ParsingProgress â€” Resume parsing progress panel with ProgressTimeline and skill preview, GET+POST /api/referrals, date-fns, lucide-react, recharts, AnalyticsData, AuditLog (+30 more)
+### Community 40 - "react"
+Cohesion: 0.06
+Nodes (94): AnalysisError â€” Error screen for rate-limit / analysis failure with upgrade CTA, GET /api/career-insights, GET+POST /api/referrals, date-fns, lucide-react, react, recharts, ResumeUploader Component (+86 more)
 
-### Community 41 - "AnalyzePageContent (Main Analysis Engine)"
-Cohesion: 0.14
-Nodes (14): AnalyzePageContent (Main Analysis Engine), GET /api/analysis-history/[id], POST /api/analyze-gaps, POST /api/save-analysis, POST /api/search-jobs, JobCard (Job Match Card), JobTitleAutocomplete Component, LearningRoadmap Component (+6 more)
+### Community 41 - "billing.ts"
+Cohesion: 0.11
+Nodes (18): dynamic, POST(), verifyWebhookSignature(), CashfreeWebhookEvent, CheckoutRequest, CheckoutResponse, Coupon, CouponStatus (+10 more)
 
-### Community 42 - "chat/route.ts"
-Cohesion: 0.27
-Nodes (11): GET(), maxDuration, POST(), requireResumeOwner(), RouteParams, createResumeArchitectAgent(), RESUME_ARCHITECT_MODEL, ResumeArchitectUIMessage (+3 more)
+### Community 42 - "jobs/page.tsx"
+Cohesion: 0.15
+Nodes (17): JobListItem (Tracked Job Card), POST+DELETE /api/save-job, GET /api/user-jobs, SettingsContent(), SettingsPage(), EmptyState(), JobListItem(), MyJobsPage() (+9 more)
 
 ### Community 43 - "PHASE 13: STEP-BY-STEP IMPLEMENTATION ORDER"
 Cohesion: 0.18
 Nodes (11): PHASE 13: STEP-BY-STEP IMPLEMENTATION ORDER, Week 10: Testing & QA, Week 1: Foundation, Week 2: Editor Shell, Week 3: All Form Sections, Week 4: Templates, Week 5: PDF Generation, Week 6: ATS Engine (+3 more)
 
-### Community 44 - "data-table.tsx"
-Cohesion: 0.11
-Nodes (23): DatabasePage(), DataTable(), DataTableColumnHeader(), DataTableColumnHeaderProps, DataTableProps, getPageRange(), Pagination(), PaginationContent() (+15 more)
+### Community 44 - "career-profile.service.ts"
+Cohesion: 0.05
+Nodes (64): A — Skill identity. Mismatch. Contract wins., careerAcademic, careerExperience, careerProfile, careerSkill, careerTargetRole, CareerDraft, DraftAcademic (+56 more)
 
-### Community 45 - "billing-invoice-table.tsx"
-Cohesion: 0.11
-Nodes (30): Invoice Generation, InvoiceModal (Invoice Detail Dialog), InvoicePdf, @react-pdf/renderer, CompanyTabProps, BillingInvoiceTable(), billingReasonLabel(), formatInvoiceNumber() (+22 more)
+### Community 45 - "invoice-email.ts"
+Cohesion: 0.18
+Nodes (18): @react-pdf/renderer, CompanyTabProps, billingReasonLabel(), colors, fmtDate(), formatInvNum(), InvoicePdf(), InvoicePdfProps (+10 more)
 
 ### Community 46 - "PHASE 7: AI-POWERED FEATURES"
 Cohesion: 0.22
@@ -431,35 +410,31 @@ Nodes (9): 7.1 AI Bullet Point Writer, 7.2 AI Summary Generator, 7.3 AI Tailorin
 
 ### Community 47 - "Root Layout"
 Cohesion: 0.24
-Nodes (9): Global CSS Migration to shadcn Theme, Home Page (Landing), nextConfig, Root Layout, shadcn/ui Design System, Global Error Boundary, Global Loading Component, 404 Not Found Page (+1 more)
+Nodes (7): Global CSS Migration to shadcn Theme, Home Page (Landing), nextConfig, Root Layout, Global Error Boundary, Global Loading Component, 404 Not Found Page
 
-### Community 48 - "Resume Builder Actual Implementation Plan"
-Cohesion: 0.28
-Nodes (9): Resume Builder Actual Implementation Plan, AI-Powered Resume Features, ATS (Applicant Tracking System) Scoring Engine, Deepseek Resume Builder Comprehensive Plan, Dual-Engine PDF Export, Resume Builder Architecture (3-Panel Editor), Resume Builder Database Schema, ResumeData JSONB Schema (JSON Resume Extended) (+1 more)
-
-### Community 49 - "react"
-Cohesion: 0.06
-Nodes (30): JobListItem (Tracked Job Card), POST+DELETE /api/save-job, GET /api/user-jobs, class-variance-authority, react, ResumeUploader Component, AnalyticsContent(), AuditList() (+22 more)
+### Community 49 - "intelligence-dashboard.tsx"
+Cohesion: 0.14
+Nodes (27): IntelligencePage(), metadata, annualEquivalent(), displayExpected(), displayPay(), expectedBand(), expectedForPeriod(), figureForPeriod() (+19 more)
 
 ### Community 50 - "scripts"
-Cohesion: 0.10
-Nodes (20): scripts, build, db:generate, db:migrate, db:push, db:seed-plans, db:studio, db:test-user (+12 more)
+Cohesion: 0.09
+Nodes (23): scripts, build, db:backfill-log, db:generate, db:migrate, db:push, db:seed-plans, db:studio (+15 more)
 
-### Community 51 - "pool.ts"
-Cohesion: 0.60
-Nodes (4): pg, buildDirectUrl(), getPool(), withTransaction()
+### Community 51 - "types/resume.ts"
+Cohesion: 0.07
+Nodes (24): getTemplateMeta(), TEMPLATE_REGISTRY, NOW, calculateTotalExperience(), extractJobTitles(), parseDate(), fresher, AtsBreakdown (+16 more)
 
 ### Community 52 - "PHASE 3: RESUME EDITOR & FORM BUILDER"
 Cohesion: 0.25
 Nodes (8): 3.1 Editor Layout (Three-Panel Design), 3.2 Section Components (shadcn/ui based), 3.3 Form State Management, 3.4 Validation Rules (Zod Schemas), code:block5 (+------------------+---------------------------+------------), code:typescript (// src/stores/resume-store.ts), code:typescript (// src/lib/validations/resume.ts), PHASE 3: RESUME EDITOR & FORM BUILDER
 
-### Community 53 - "motion"
-Cohesion: 0.38
-Nodes (5): motion, AtsIcon(), AtsIconProps, AtsScoreCtaProps, AtsScoreStickyBar()
+### Community 53 - "Input"
+Cohesion: 0.10
+Nodes (63): @dnd-kit/core, @dnd-kit/sortable, @hookform/resolvers, react-hook-form, react-redux, zod, AtsResult, AtsSuggestion (+55 more)
 
-### Community 54 - "sign-up/page.tsx"
-Cohesion: 0.07
-Nodes (36): SignInForm (Client Component), SignUpForm (Client Component), GET /api/referrals/validate, authSlice, auth-client (Better-Auth Client), checkUserExists (Server Action), authSlice (Redux Auth State), @reduxjs/toolkit (+28 more)
+### Community 54 - "subscription.service.ts"
+Cohesion: 0.22
+Nodes (14): 6. Limits, GET(), DELETE(), GET(), BillingError, calculatePeriodEnd(), cancelSubscription(), endOfAccessDay() (+6 more)
 
 ### Community 55 - "compilerOptions"
 Cohesion: 0.11
@@ -467,15 +442,15 @@ Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModu
 
 ### Community 56 - "Google Analytics 4"
 Cohesion: 0.29
-Nodes (7): better-auth/client/plugins, Google Analytics 4, setUserId, trackPageView, analytics, auth-client, useAnalytics
+Nodes (5): setUserId, trackPageView, analytics, auth-client, useAnalytics
 
-### Community 57 - "(protected)/billing/page.tsx"
-Cohesion: 0.11
-Nodes (27): GET /api/billing/payment-status, POST /api/billing/retry, ClientProvider (Session-User Bridge), db (Drizzle ORM Database), db/schema (Drizzle Tables - plan, subscription, invoice, coupons, userProfile, resume), PaymentStatusPage, PricingPlans Component, PrimaryResumePage (Redirect) (+19 more)
+### Community 57 - "cashfree.ts"
+Cohesion: 0.17
+Nodes (12): cashfree-pg, GET(), POST(), CashfreeOrder, CashfreePaymentDetail, CashfreeRefundResult, createCashfreeOrder(), createCashfreeRefund() (+4 more)
 
 ### Community 58 - "resume-editor.ts"
-Cohesion: 0.20
-Nodes (18): ResumeRecord, addSocialProfile(), dismissValidationDialog(), expectValidationDialog(), expectValidationFeedback(), fillBasicsEmail(), fillBasicsName(), fillPersonalWebsite() (+10 more)
+Cohesion: 0.05
+Nodes (62): devDependencies, @playwright/test, tsx, tsx, name, private, scripts, report (+54 more)
 
 ### Community 59 - "PHASE 5: PDF GENERATION STRATEGY (DUAL-ENGINE)"
 Cohesion: 0.33
@@ -507,23 +482,23 @@ Nodes (4): code:bash (npm run dev), Deploy on Vercel, Getting Started, Learn Mor
 
 ### Community 66 - "useAuth"
 Cohesion: 0.40
-Nodes (5): next/navigation, react-redux, useAuth, useAutoSave, /sign-in
+Nodes (3): useAuth, useAutoSave, /sign-in
 
-### Community 67 - "analyze-gaps/route.ts"
+### Community 67 - "auth"
 Cohesion: 0.10
-Nodes (32): CONTEXT_PATTERNS, SKILLS_TAXONOMY, SKILL_ALIASES, AnalysisResponseSchema, arraysMatch(), extractJSON(), filterGapsByRelevantNames(), maxDuration (+24 more)
+Nodes (11): jwks, received_email, GET(), median(), parseSalaryToInr(), percentile(), jobVisit, resumeAnalysis (+3 more)
 
-### Community 68 - "history/page.tsx"
-Cohesion: 0.27
-Nodes (8): GET /api/career-insights, CareerInsightsData, formatInr(), formatInrLong(), Props, SalaryBlocker, SalaryIntelligence, SalaryIntelligenceCard()
+### Community 68 - "admin-header.tsx"
+Cohesion: 0.15
+Nodes (30): MutatePayload, UserRowActions(), UserRowActionsProps, NotFound(), BillingClientShell(), ResumesPage(), AdminHeader(), DataTableColumnHeader() (+22 more)
 
-### Community 69 - "password-input.tsx"
-Cohesion: 0.09
-Nodes (22): next-themes, @next/third-parties, @vercel/speed-insights, src_app_globals, inter, metadata, RootLayout(), satoshi (+14 more)
+### Community 69 - "app/layout.tsx"
+Cohesion: 0.18
+Nodes (12): next-themes, @next/third-parties, @vercel/speed-insights, inter, metadata, RootLayout(), satoshi, ThemeProvider() (+4 more)
 
-### Community 70 - "migrate.ts"
-Cohesion: 0.22
-Nodes (5): ref_fs, ref_path, ref_url, __dirname, migrationsFolder
+### Community 70 - "versions/route.ts"
+Cohesion: 0.26
+Nodes (9): POST(), RouteParams, POST(), RouteParams, resumeVersion, insertResumeSnapshot(), nextSnapshotVersion(), restoreIdentityPatch() (+1 more)
 
 ### Community 71 - "PHASE 0: PRE-IMPLEMENTATION PREPARATION"
 Cohesion: 0.50
@@ -538,84 +513,104 @@ Cohesion: 0.50
 Nodes (4): AdminHeader â€” HQ top bar with breadcrumb nav, search, notifications, user menu, AdminSidebar â€” HQ sidebar with navigation links (Overview, Users, Database, Analytics, etc.), ThemeProvider â€” Wrapper around next-themes NextThemesProvider, ThemeToggle â€” Light/dark/system toggle using next-themes useTheme
 
 ### Community 74 - "seed-plans.ts"
-Cohesion: 0.20
-Nodes (6): dotenv, cleanUrl, coupons, db, plans, sql
+Cohesion: 0.12
+Nodes (10): dotenv, @neondatabase/serverless, cleanUrl, __dirname, migrationsFolder, createTestUser(), coupons, db (+2 more)
 
-### Community 75 - "app-shell.tsx"
-Cohesion: 0.19
-Nodes (14): AppHeader(), AppShell(), AppShellProps, MobileBottomNav(), UserSidebar(), NavUser, ALL_APP_NAV, APP_NAV_PRIMARY (+6 more)
+### Community 75 - "analyze/page.tsx"
+Cohesion: 0.09
+Nodes (31): AnalyzePage(), AnalyzePageContent(), TabId, TABS, AnalysisError(), AnalysisErrorProps, JobFiltersProps, JOB_MEMES (+23 more)
 
-### Community 76 - "search-jobs/route.ts"
-Cohesion: 0.16
-Nodes (14): Job Title Aliases DB Table (jobTitleAliases), Job Titles DB Table (jobTitles), dynamic, GET(), AdzunaResult, buildSalaryString(), maxDuration, optimizeJobTitle() (+6 more)
+### Community 76 - "next"
+Cohesion: 0.07
+Nodes (21): next, resend, ALLOWED_TABLES, resend, GET(), dynamic, AdzunaResult, buildSalaryString() (+13 more)
 
-### Community 77 - "file-upload.tsx"
-Cohesion: 0.25
-Nodes (7): react-dropzone, ResumeUploader(), ResumeUploaderProps, FileUpload(), GridPattern(), mainVariant, secondaryVariant
+### Community 77 - "api/referrals/route.ts"
+Cohesion: 0.39
+Nodes (7): Referral Claim API (POST /api/referrals/claim), Referral Validate API (GET /api/referrals/validate), dynamic, GET(), getSession(), POST(), getReferralStats()
 
 ### Community 78 - "job_titles"
 Cohesion: 0.67
 Nodes (3): job_title_aliases, job_title_index, job_titles
 
-### Community 79 - "user-actions-client.tsx"
-Cohesion: 0.22
-Nodes (12): UserActionsClient(), UserActionsClientProps, AlertDialog(), AlertDialogAction(), AlertDialogCancel(), AlertDialogContent(), AlertDialogDescription(), AlertDialogFooter() (+4 more)
+### Community 79 - "invoice.service.ts"
+Cohesion: 0.50
+Nodes (7): getCouponUsageByInvoice(), releaseCoupon(), CreateInvoiceParams, expireStaleInvoices(), markInvoiceFailed(), voidInvoice(), BillingReason
 
-### Community 80 - "LearningRoadmap.tsx"
-Cohesion: 0.31
-Nodes (8): LearningRoadmap(), LearningRoadmapProps, PRIORITY_STYLES, RESOURCE_ICONS, RoadmapCard(), trackResourceLinkClicked(), trackRoadmapItemExpanded(), RoadmapItem
+### Community 80 - "types/index.ts"
+Cohesion: 0.05
+Nodes (61): AnalyzePageContent (Main Analysis Engine), GET /api/analysis-history/[id], POST /api/analyze-gaps, POST /api/save-analysis, POST /api/search-jobs, Career score, 1. What exists today, JobCard (Job Match Card) (+53 more)
 
-### Community 81 - "(auth)/layout.tsx"
-Cohesion: 0.29
-Nodes (5): Project Architecture Rules (AGENTS.md), CLAUDE.md â†’ AGENTS.md Redirect, Better Auth (Authentication Library), Next.js Breaking Changes Warning, Custom Next.js Middleware (proxy.ts)
+### Community 81 - "normalizeResumeData"
+Cohesion: 0.10
+Nodes (24): assertEndpoint(), costUsd(), EvalRow, Job, Level, main(), runOne(), worker() (+16 more)
 
 ### Community 82 - "GitHub project method (mandatory)"
-Cohesion: 0.15
-Nodes (14): Auth: two GitHub identities, Burn-in (after every fix, before moving on), Burn-in and defect harvesting (required), Commands cheat sheet, Defect harvesting (during and after burn-in), Failure modes we already hit, GitHub project method (mandatory), Persist login — never log out (+6 more)
+Cohesion: 0.05
+Nodes (35): Project Architecture Rules (AGENTS.md), CLAUDE.md â†’ AGENTS.md Redirect, 1. Separation of Frontend and Backend, 2. API Routes over Server Actions, 3. Client-Side Data Fetching, 4. When to use Server Components, 5. Security and Validation, 6.1. High-Level System Architecture (+27 more)
 
-### Community 83 - "scripts"
-Cohesion: 0.14
-Nodes (13): devDependencies, @playwright/test, tsx, tsx, name, private, scripts, report (+5 more)
+### Community 83 - "[slug]/route.ts"
+Cohesion: 0.60
+Nodes (4): GET(), RouteParams, publicViewCookieName(), shouldCountPublicView()
 
 ### Community 84 - "devDependencies"
 Cohesion: 0.15
 Nodes (13): devDependencies, babel-plugin-react-compiler, @biomejs/biome, drizzle-kit, tailwindcss, @tailwindcss/postcss, tsx, @types/node (+5 more)
 
 ### Community 85 - "chart.tsx"
-Cohesion: 0.21
-Nodes (11): ChartConfig, ChartContainer(), ChartContext, ChartContextProps, ChartLegendContent(), ChartTooltipContent(), getPayloadConfigFromPayload(), INITIAL_DIMENSION (+3 more)
+Cohesion: 0.20
+Nodes (12): ChartConfig, ChartContainer(), ChartContext, ChartContextProps, ChartLegendContent(), ChartStyle(), ChartTooltipContent(), getPayloadConfigFromPayload() (+4 more)
 
 ### Community 86 - "sendMail"
-Cohesion: 0.10
-Nodes (20): Resend, better-auth, GET, POST, referralRewards, referrals, sendOTPMail(), sendRefereeWelcomeEmail() (+12 more)
+Cohesion: 0.11
+Nodes (17): better-auth, GET, POST, referralRewards, referrals, sendOTPMail(), sendRefereeWelcomeEmail(), sendReferrerRewardEmail() (+9 more)
 
-### Community 91 - "actions.ts"
-Cohesion: 0.56
-Nodes (8): useAdminActions(), banUserAction(), deleteUserAction(), ensureAdmin(), setRoleAction(), unbanUserAction(), logAuditAction(), authClient
+### Community 91 - "pool.ts"
+Cohesion: 0.60
+Nodes (4): pg, buildDirectUrl(), getPool(), withTransaction()
 
-### Community 92 - "ats-score/route.ts"
-Cohesion: 0.07
-Nodes (43): Resume ATS Analysis DB Table (resumeAtsAnalysis), ai, @ai-sdk/openai, AtsResultSchema, buildResumeText(), extractJSON(), maxDuration, MODEL (+35 more)
+### Community 92 - "JobFilters â€” Advanced job filter panel (title, city, work type, emp type, match score, salary)"
+Cohesion: 0.50
+Nodes (4): AnalyzeTypes â€” ReviewState and FilterState type definitions for the analyze workflow, JobFilters â€” Advanced job filter panel (title, city, work type, emp type, match score, salary), ResultsHeader â€” Analysis results header with user profile card and summary stat cards, StatCard â€” Simple stat display card with large value + label (used in results header)
 
-### Community 93 - "RichTextEditor.tsx"
-Cohesion: 0.33
-Nodes (5): @tiptap/extension-placeholder, @tiptap/react, @tiptap/starter-kit, RichTextEditor(), RichTextEditorProps
+### Community 93 - "resume-owner-fixes.test.ts"
+Cohesion: 0.17
+Nodes (18): fresher, main(), metadata, POST(), renderedLineHeight(), renderResumePdf(), contactLine(), dates() (+10 more)
 
 ### Community 94 - "analytics/route.ts"
 Cohesion: 0.40
-Nodes (8): Google Analytics 4, @google-analytics/data, google-auth-library, GET(), getCoreMetrics(), getEventMetrics(), getGA4Client(), getRealtimeUsers()
+Nodes (7): @google-analytics/data, google-auth-library, GET(), getCoreMetrics(), getEventMetrics(), getGA4Client(), getRealtimeUsers()
 
 ### Community 96 - "validations/resume.ts"
 Cohesion: 0.06
-Nodes (30): awardItemSchema, basicsSchema, certificationItemSchema, CreateResumeInput, createResumeSchema, createVersionSchema, customSectionItemSchema, customSectionSchema (+22 more)
+Nodes (29): awardItemSchema, basicsSchema, certificationItemSchema, CreateResumeInput, createResumeSchema, createVersionSchema, customSectionItemSchema, customSectionSchema (+21 more)
 
 ### Community 98 - "Quick Reference"
 Cohesion: 0.18
 Nodes (11): 10. Charts & Data (LOW), 1. Accessibility (CRITICAL), 2. Touch & Interaction (CRITICAL), 3. Performance (HIGH), 4. Style Selection (HIGH), 5. Layout & Responsive (HIGH), 6. Typography & Color (MEDIUM), 7. Animation (MEDIUM) (+3 more)
 
+### Community 99 - "SkillGapPanel.tsx"
+Cohesion: 0.27
+Nodes (9): ParsingProgress â€” Resume parsing progress panel with ProgressTimeline and skill preview, ProfileReview â€” Post-parse profile editor for skills, job titles, and experience before analysis, ResultsHeader(), ResultsHeaderProps, StatCard(), SkillBadge(), SkillBadgeProps, PriorityDot() (+1 more)
+
 ### Community 111 - "hq/referrals/page.tsx"
-Cohesion: 0.20
-Nodes (5): AdminSummary, fmt(), ReferralRow, ReferralSettings, ReferralsPage()
+Cohesion: 0.22
+Nodes (6): AdminSummary, fmt(), ReferralRow, ReferralSettings, ReferralsPage(), SummaryCards()
+
+### Community 135 - "LearningRoadmap.tsx"
+Cohesion: 0.43
+Nodes (6): LearningRoadmap(), PRIORITY_STYLES, RESOURCE_ICONS, RoadmapCard(), trackResourceLinkClicked(), trackRoadmapItemExpanded()
+
+### Community 138 - "WebhookService"
+Cohesion: 0.44
+Nodes (7): CouponService, InvoiceService, PaymentService, ReferralService, SubscriptionService, WebhookService, BillingTypes
+
+### Community 140 - "draft-recovery.ts"
+Cohesion: 0.35
+Nodes (9): ResumeEditorError(), getResumeDraftKey(), getResumeIdFromPath(), hasResumeDraft(), loadResumeDraft(), ResumeDraftSnapshot, ResumeEditorState, ResumeData (+1 more)
+
+### Community 144 - "auth-cookie-domain.ts"
+Cohesion: 0.67
+Nodes (4): hostnameOf(), isZaprillHost(), resolveAuthCookieDomain(), shouldUseCrossSubdomainCookies()
 
 ### Community 145 - "UI/UX Pro Max - Design Intelligence"
 Cohesion: 0.22
@@ -625,29 +620,21 @@ Nodes (8): Available Domains, Available Stacks, How to Use, Output Formats, Prer
 Cohesion: 0.22
 Nodes (8): compilerOptions, module, moduleResolution, noEmit, skipLibCheck, strict, target, include
 
-### Community 147 - "inference.ts"
-Cohesion: 0.53
-Nodes (5): calculateTotalExperience(), enrichResumeMetadata(), extractJobTitles(), parseDate(), ResumeWorkItem
-
-### Community 148 - "ProfileReview â€” Post-parse profile editor for skills, job titles, and experience before analysis"
-Cohesion: 0.40
-Nodes (5): AnalyzeTypes â€” ReviewState and FilterState type definitions for the analyze workflow, JobFilters â€” Advanced job filter panel (title, city, work type, emp type, match score, salary), ProfileReview â€” Post-parse profile editor for skills, job titles, and experience before analysis, ResultsHeader â€” Analysis results header with user profile card and summary stat cards, StatCard â€” Simple stat display card with large value + label (used in results header)
-
-### Community 149 - "ResumeEditorPage"
-Cohesion: 0.40
-Nodes (4): ResumeEditorPage(), MAX_RESUME_VERSION_RETRIES, patchResumeWithVersionRetry(), ResumePatchBody
+### Community 149 - "Billing Retry API (POST /api/billing/retry)"
+Cohesion: 0.28
+Nodes (3): Billing Retry API (POST /api/billing/retry), Billing Subscription API (GET/DELETE /api/billing/subscription), Billing Webhook API (POST /api/billing/webhook)
 
 ### Community 150 - "Frontend Design"
 Cohesion: 0.29
 Nodes (6): Design principles, Frontend Design, Ground it in the subject, More on writing in design, Process: brainstorm, explore, plan, critique, build, critique again, Restraint and self-critique
 
-### Community 151 - "generate-report.ts"
-Cohesion: 0.29
-Nodes (6): FINDINGS_FILE, OUTPUT, REPORT_DIR, UxFinding, ref_node_fs, ref_node_path
+### Community 151 - "backfill-migrations.ts"
+Cohesion: 0.12
+Nodes (15): FINDINGS_FILE, OUTPUT, REPORT_DIR, UxFinding, all, apply, arg(), args (+7 more)
 
-### Community 152 - "ResumeData"
-Cohesion: 0.27
-Nodes (11): ResumeEditorError(), ResultsHeaderProps, SkillGapPanelProps, getResumeDraftKey(), getResumeIdFromPath(), hasResumeDraft(), loadResumeDraft(), ResumeDraftSnapshot (+3 more)
+### Community 152 - "updateCareerProfile"
+Cohesion: 0.25
+Nodes (8): API, Career profile, Pay, Segment, Skills, evidence, and locks, Still open, Tables, setCurrentAnnualSalary()
 
 ### Community 153 - "Pre-Delivery Checklist"
 Cohesion: 0.33
@@ -657,13 +644,13 @@ Nodes (6): Accessibility, Interaction, Layout, Light/Dark Mode, Pre-Delivery Che
 Cohesion: 0.33
 Nodes (6): How to Use This Skill, Step 1: Analyze User Requirements, Step 2: Generate Design System (REQUIRED), Step 2b: Persist Design System (Master + Overrides Pattern), Step 3: Supplement with Detailed Searches (as needed), Step 4: Stack Guidelines (React Native)
 
-### Community 155 - "@playwright/test"
-Cohesion: 0.53
-Nodes (3): stabilizePageForScreenshot(), VISUAL_SCREENSHOT_OPTS, @playwright/test
+### Community 156 - "actions.ts"
+Cohesion: 0.47
+Nodes (8): useAdminActions(), banUserAction(), deleteUserAction(), ensureAdmin(), setRoleAction(), unbanUserAction(), logAuditAction(), authClient
 
-### Community 156 - "ResumeScannerLoader.tsx"
-Cohesion: 0.40
-Nodes (3): FUN_FACTS, ResumeScannerLoader(), SCAN_PHASES
+### Community 157 - "r/route.ts"
+Cohesion: 0.21
+Nodes (7): dynamic, GET(), POST(), requireAdmin(), dynamic, learningResources, resourceClicks
 
 ### Community 158 - "Common Rules for Professional UI"
 Cohesion: 0.40
@@ -673,18 +660,6 @@ Nodes (5): Common Rules for Professional UI, Icons & Visual Elements, Interactio
 Cohesion: 0.40
 Nodes (5): Example Workflow, Step 1: Analyze Requirements, Step 2: Generate Design System (REQUIRED), Step 3: Supplement with Detailed Searches (as needed), Step 4: Stack Guidelines
 
-### Community 160 - "ResumeScanResults.tsx"
-Cohesion: 0.23
-Nodes (11): AtsResult, AtsSuggestion, CategorizedSuggestion, categorizeSuggestion(), Category, CATEGORY_CONFIG, getScoreBg(), getScoreColor() (+3 more)
-
-### Community 164 - "ReferralsPage"
-Cohesion: 0.50
-Nodes (4): fmtDate(), ReferralsPage(), copyLink(), shareLink()
-
-### Community 165 - "ReferralPanel"
-Cohesion: 0.50
-Nodes (3): ReferralPanel(), copyLink(), shareLink()
-
 ### Community 166 - "Tips for Better Results"
 Cohesion: 0.50
 Nodes (4): Common Sticking Points, Pre-Delivery Checklist, Query Strategy, Tips for Better Results
@@ -693,37 +668,29 @@ Nodes (4): Common Sticking Points, Pre-Delivery Checklist, Query Strategy, Tips 
 Cohesion: 0.50
 Nodes (4): Must Use, Recommended, Skip, When to Apply
 
-### Community 179 - "drizzle.config.ts"
-Cohesion: 0.29
-Nodes (7): create-test-user, directUrl, Neon Serverless PostgreSQL, drizzle-kit, Neon Database Connection Test, seed-plans, SubscriptionPlans
-
 ### Community 180 - "get-refresh-token.js"
 Cohesion: 0.29
-Nodes (6): ref_googleapis, ref_readline, oauth2Client, rl, scopes, url
-
-### Community 182 - "GITHUB_PROJECT.md"
-Cohesion: 0.33
-Nodes (3): GitHub project method, GitHub project tracking, graphify
+Nodes (4): oauth2Client, rl, scopes, url
 
 ## Knowledge Gaps
-- **778 isolated node(s):** `$schema`, `enabled`, `clientKind`, `useIgnoreFile`, `ignoreUnknown` (+773 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1049 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **65 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **143 isolated node(s):** `tsx`, `@fontsource-variable/inter`, `@types/pdf-parse`, `geist`, `shadcn` (+138 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1075 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **54 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `cn`, `PreviewPanel.tsx`, `[id]/page.tsx`, `coupons-content.tsx`, `analytics.ts`, `analyze/page.tsx`, `sidebar.tsx`, `app-settings.ts`, `resumes/page.tsx`, `package.json`, `utils.ts`, `ResumeData`, `admin-header.tsx`, `ResumeScannerLoader.tsx`, `ResumeArchitectChat.tsx`, `app/page.tsx`, `onboarding/page.tsx`, `lucide-react`, `data-table.tsx`, `billing-invoice-table.tsx`, `sign-up/page.tsx`, `(protected)/billing/page.tsx`, `history/page.tsx`, `password-input.tsx`, `app-shell.tsx`, `file-upload.tsx`, `user-actions-client.tsx`, `LearningRoadmap.tsx`, `(auth)/layout.tsx`, `chart.tsx`, `RichTextEditor.tsx`, `hq/referrals/page.tsx`?**
-  _High betweenness centrality (0.125) - this node is a cross-community bridge._
-- **Why does `next` connect `next` to `[id]/page.tsx`, `referral.service.ts`, `coupons-content.tsx`, `analytics.ts`, `analyze/page.tsx`, `sidebar.tsx`, `r/route.ts`, `app-settings.ts`, `invoices/route.ts`, `resumes/page.tsx`, `package.json`, `checkout/route.ts`, `admin-header.tsx`, `ResumeData`, `app/page.tsx`, `ResumeScanResults.tsx`, `onboarding/page.tsx`, `lucide-react`, `chat/route.ts`, `Root Layout`, `react`, `sign-up/page.tsx`, `(protected)/billing/page.tsx`, `analyze-gaps/route.ts`, `history/page.tsx`, `password-input.tsx`, `app-shell.tsx`, `search-jobs/route.ts`, `(auth)/layout.tsx`, `sendMail`, `actions.ts`, `ats-score/route.ts`, `analytics/route.ts`?**
-  _High betweenness centrality (0.115) - this node is a cross-community bridge._
-- **Why does `Project Architecture Rules (AGENTS.md)` connect `(auth)/layout.tsx` to `GITHUB_PROJECT.md`?**
-  _High betweenness centrality (0.071) - this node is a cross-community bridge._
-- **What connects `$schema`, `enabled`, `clientKind` to the rest of the system?**
-  _778 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `next` connect `next` to `sanitize.ts`, `schema.ts`, `referral.service.ts`, `VersionHistorySheet.tsx`, `analytics.ts`, `sidebar.tsx`, `draft-recovery.ts`, `(protected)/billing/page.tsx`, `sign-up/page.tsx`, `lib/auth.ts`, `coupons-content.tsx`, `resumes/page.tsx`, `package.json`, `webhook.service.ts`, `actions.ts`, `requireApiUserId`, `r/route.ts`, `nanoid`, `checkout/route.ts`, `architect.service.ts`, `onboarding/page.tsx`, `react`, `billing.ts`, `Root Layout`, `intelligence-dashboard.tsx`, `subscription.service.ts`, `cashfree.ts`, `auth`, `admin-header.tsx`, `app/layout.tsx`, `versions/route.ts`, `analyze/page.tsx`, `api/referrals/route.ts`, `types/index.ts`, `GitHub project method (mandatory)`, `[slug]/route.ts`, `sendMail`, `analytics/route.ts`?**
+  _High betweenness centrality (0.107) - this node is a cross-community bridge._
+- **What connects `tsx`, `@fontsource-variable/inter`, `@types/pdf-parse` to the rest of the system?**
+  _143 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `cn` be split into smaller, more focused modules?**
-  _Cohesion score 0.06612244897959184 - nodes in this community are weakly interconnected._
-- **Should `next` be split into smaller, more focused modules?**
-  _Cohesion score 0.053737373737373736 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08376623376623377 - nodes in this community are weakly interconnected._
+- **Why does `react` connect `react` to `cn`, `ResumeData`, `schema.ts`, `LearningRoadmap.tsx`, `VersionHistorySheet.tsx`, `analytics.ts`, `JobCard.tsx`, `sidebar.tsx`, `draft-recovery.ts`, `(protected)/billing/page.tsx`, `data-table.tsx`, `sign-up/page.tsx`, `coupons-content.tsx`, `resumes/page.tsx`, `package.json`, `ResumeArchitectChat.tsx`, `onboarding/page.tsx`, `jobs/page.tsx`, `invoice-email.ts`, `intelligence-dashboard.tsx`, `Input`, `admin-header.tsx`, `app/layout.tsx`, `analyze/page.tsx`, `GitHub project method (mandatory)`, `chart.tsx`, `SkillGapPanel.tsx`, `hq/referrals/page.tsx`?**
+  _High betweenness centrality (0.072) - this node is a cross-community bridge._
+- **Should `sanitize.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.055299539170506916 - nodes in this community are weakly interconnected._
+- **Why does `Button()` connect `VersionHistorySheet.tsx` to `cn`, `ErrorBoundary`, `JobCard.tsx`, `sidebar.tsx`, `draft-recovery.ts`, `data-table.tsx`, `sign-up/page.tsx`, `coupons-content.tsx`, `resumes/page.tsx`, `ResumeArchitectChat.tsx`, `Common Rules for Professional UI`, `onboarding/page.tsx`, `react`, `jobs/page.tsx`, `intelligence-dashboard.tsx`, `Input`, `admin-header.tsx`, `analyze/page.tsx`, `SkillGapPanel.tsx`?**
+  _High betweenness centrality (0.053) - this node is a cross-community bridge._
 - **Should `dependencies` be split into smaller, more focused modules?**
-  _Cohesion score 0.03508771929824561 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.03571428571428571 - nodes in this community are weakly interconnected._

@@ -1,20 +1,33 @@
 import { and, eq } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import db from "@/db";
-import { resume, resumeChat, resumeVersion } from "@/db/schema";
+import { resume, resumeChat } from "@/db/schema";
 import { enrichResumeMetadata } from "@/lib/inference";
 import { normalizeResumeData, normalizeResumeMetadata } from "@/lib/resume";
+import { insertResumeSnapshot } from "@/lib/resume/insert-snapshot";
 import { clampResumeData } from "@/lib/resume/sanitize";
+import { snapshotIdentity } from "@/lib/resume/version-snapshot";
+import type { ProfileHint } from "@/lib/resume-knowledge";
 import type { ResumeData, ResumeMetadata } from "@/types/resume";
 
 export type ResumeArchitectContext = {
   resumeId: string;
   userId: string;
   versioned?: boolean;
+  /** Cited rules for this person's field, stage, and region. */
+  guidance?: string;
+  profile?: ProfileHint | null;
   onUsage?: (usage: {
     inputTokens?: number;
     outputTokens?: number;
     totalTokens?: number;
+  }) => void;
+  onToolUsage?: (usage: {
+    inputTokens?: number;
+    outputTokens?: number;
+    totalTokens?: number;
+    success?: boolean;
+    metadata?: Record<string, unknown>;
   }) => void;
 };
 
@@ -45,6 +58,7 @@ type ResumeRow = {
   userId: string;
   title: string;
   templateSlug: string;
+  industry: string;
   targetRole: string | null;
   data: unknown;
   metadata: unknown;
@@ -79,6 +93,7 @@ export async function loadResumeRow(
       userId: resume.userId,
       title: resume.title,
       templateSlug: resume.templateSlug,
+      industry: resume.industry,
       targetRole: resume.targetRole,
       data: resume.data,
       metadata: resume.metadata,
@@ -181,24 +196,45 @@ export async function getResumeOverview(ctx: ResumeArchitectContext) {
   };
 }
 
+const writeTail = new WeakMap<ResumeArchitectContext, Promise<void>>();
+
+/** Run resume writes for one architect turn one at a time. Tool calls in a step are parallel. */
+export function enqueueResumeWrite<T>(
+  ctx: ResumeArchitectContext,
+  task: () => Promise<T>,
+): Promise<T> {
+  const previous = writeTail.get(ctx) ?? Promise.resolve();
+  const result = previous.then(task, task);
+  const settled = result.then(
+    () => undefined,
+    () => undefined,
+  );
+  writeTail.set(ctx, settled);
+  return result;
+}
+
 async function snapshotBeforeMutate(
   ctx: ResumeArchitectContext,
   row: ResumeRow,
 ): Promise<void> {
   if (ctx.versioned) return;
+  // Claim the snapshot before the first await so parallel tool calls
+  // in one turn do not insert the same (resume, version) twice.
+  ctx.versioned = true;
   try {
-    await db.insert(resumeVersion).values({
-      id: nanoid(),
+    const identity = snapshotIdentity(row);
+    await insertResumeSnapshot({
       resumeId: ctx.resumeId,
-      version: row.version,
-      data: row.data as ResumeData,
-      metadata: row.metadata as ResumeMetadata,
+      data: row.data,
+      metadata: row.metadata,
+      templateSlug: identity.templateSlug,
+      title: identity.title,
+      industry: identity.industry,
       changeDescription: "Before Resume Architect edits",
     });
   } catch (error) {
     console.warn("[resume-architect] version snapshot skipped:", error);
   }
-  ctx.versioned = true;
 }
 
 export async function mutateResume(
@@ -218,7 +254,27 @@ export async function mutateResume(
     targetRole?: string | null;
   },
 ): Promise<ResumeArchitectSnapshot> {
-  for (let attempt = 0; attempt < 3; attempt++) {
+  return enqueueResumeWrite(ctx, () => writeResumeOnce(ctx, change, mutator));
+}
+
+async function writeResumeOnce(
+  ctx: ResumeArchitectContext,
+  change: string,
+  mutator: (input: {
+    data: ResumeData;
+    metadata: ResumeMetadata;
+    title: string;
+    templateSlug: string;
+    targetRole: string | null;
+  }) => {
+    data?: ResumeData;
+    metadata?: ResumeMetadata;
+    title?: string;
+    templateSlug?: string;
+    targetRole?: string | null;
+  },
+): Promise<ResumeArchitectSnapshot> {
+  for (let attempt = 0; attempt < 8; attempt++) {
     const row = await loadResumeRow(ctx);
     if (attempt === 0) {
       await snapshotBeforeMutate(ctx, row);
@@ -266,6 +322,7 @@ export async function mutateResume(
         userId: resume.userId,
         title: resume.title,
         templateSlug: resume.templateSlug,
+        industry: resume.industry,
         targetRole: resume.targetRole,
         data: resume.data,
         metadata: resume.metadata,

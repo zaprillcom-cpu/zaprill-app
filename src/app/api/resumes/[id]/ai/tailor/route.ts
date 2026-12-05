@@ -7,9 +7,12 @@ import { z } from "zod";
 import db from "@/db";
 import { resume } from "@/db/schema";
 import { auth } from "@/lib/auth";
-import { clampTailoredPayload } from "@/lib/resume/sanitize";
+import { normalizeResumeData } from "@/lib/resume";
+import {
+  clampTailoredPayload,
+  type TailoredPayloadInput,
+} from "@/lib/resume/sanitize";
 import { logAiUsage } from "@/services/ai/usage.service";
-import type { ResumeData } from "@/types/resume";
 
 export const maxDuration = 60;
 
@@ -67,7 +70,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     }
 
     const { jobDescription } = parsed.data;
-    const data = parsed.data.data as unknown as ResumeData;
+    const data = normalizeResumeData(parsed.data.data);
 
     const resumeText = JSON.stringify({
       basics: { summary: data.basics.summary },
@@ -145,9 +148,9 @@ Return ONLY valid JSON in this exact shape:
 
     // Parse result
     const jsonStr = extractJSON(text) ?? text;
-    let tailoredData;
+    let tailoredData: TailoredPayloadInput;
     try {
-      tailoredData = JSON.parse(jsonStr);
+      tailoredData = JSON.parse(jsonStr) as TailoredPayloadInput;
     } catch {
       return NextResponse.json(
         { error: "Failed to parse AI response" },
