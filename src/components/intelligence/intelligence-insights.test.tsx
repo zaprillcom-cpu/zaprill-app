@@ -338,3 +338,10 @@ test("verified skills list only the names passed in", () => {
   assert.match(html, /Verified on Zaprill/);
   assert.doesNotMatch(html, /No skills verified in Skill Coach yet/);
 });
+
+test("hero exposes Search Jobs button alongside non-analyze primary CTA", () => {
+  const html = renderInsights(report());
+  assert.match(html, /data-primary-cta="resume"/);
+  assert.match(html, /Search Jobs/);
+  assert.equal(html.match(/data-primary-cta=/g)?.length, 1);
+});

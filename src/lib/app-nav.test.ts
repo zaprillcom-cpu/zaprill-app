@@ -8,24 +8,24 @@ import {
 } from "@/lib/app-nav";
 
 describe("APP_NAV_PRIMARY", () => {
-  it("is Home, Skill Coach, and Resumes, all mobile primary", () => {
+  it("lists Home, Analyze, Skill Coach, My Jobs, and Resumes as mobile primary", () => {
     assert.deepEqual(
       APP_NAV_PRIMARY.map((item) => item.title),
-      ["Home", "Skill Coach", "Resumes"],
+      ["Home", "Analyze", "Skill Coach", "My Jobs", "Resumes"],
     );
     assert.deepEqual(
       APP_NAV_PRIMARY.map((item) => item.url),
-      ["/", "/skill-coach", "/resumes"],
+      ["/", "/analyze", "/skill-coach", "/jobs", "/resumes"],
     );
     assert.deepEqual(
       APP_NAV_PRIMARY.map((item) => item.mobilePrimary),
-      [true, true, true],
+      [true, true, true, true, true],
     );
   });
 
-  it("does not list Intelligence, Analyze, My Jobs, or Career Insights", () => {
+  it("does not list Intelligence or Career Insights in primary nav", () => {
     const urls = APP_NAV_PRIMARY.map((item) => item.url);
-    for (const url of ["/intelligence", "/analyze", "/jobs", "/history"]) {
+    for (const url of ["/intelligence", "/history"]) {
       assert.equal(urls.includes(url), false);
     }
   });

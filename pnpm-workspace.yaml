@@ -1,3 +1,8 @@
+allowBuilds:
+  esbuild: true
+  msw: true
+  protobufjs: true
+
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver

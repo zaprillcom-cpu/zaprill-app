@@ -46,7 +46,7 @@ test.describe("Mobile navigation", () => {
     const nav = page.getByRole("navigation", { name: "Main navigation" });
     await expect(nav).toBeVisible();
 
-    const expected = ["Home", "Intelligence", "Skill Coach", "Resumes"];
+    const expected = ["Home", "Analyze", "Skill Coach", "My Jobs", "Resumes"];
     for (const label of expected) {
       const link = nav.getByRole("link", { name: label });
       await expect(link).toBeVisible();

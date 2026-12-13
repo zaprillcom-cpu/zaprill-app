@@ -21,12 +21,14 @@ export interface AppNavItem {
 
 export const APP_NAV_PRIMARY: AppNavItem[] = [
   { title: "Home", url: "/", icon: Home, mobilePrimary: true },
+  { title: "Analyze", url: "/analyze", icon: Target, mobilePrimary: true },
   {
     title: "Skill Coach",
     url: "/skill-coach",
     icon: GraduationCap,
     mobilePrimary: true,
   },
+  { title: "My Jobs", url: "/jobs", icon: Briefcase, mobilePrimary: true },
   { title: "Resumes", url: "/resumes", icon: FileText, mobilePrimary: true },
 ];
 

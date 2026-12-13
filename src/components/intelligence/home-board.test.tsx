@@ -172,7 +172,47 @@ describe("HomeBoardView", () => {
     assert.match(html, /75%/);
     assert.match(html, /Go/);
     assert.match(html, /Verified on Zaprill/);
+    assert.match(html, /data-slot="home-jobs"/);
+    assert.match(html, /data-slot="home-jobs-empty"/);
+    assert.match(html, /Search Jobs/);
     assert.match(html, /id="path"/);
     assert.match(html, /id="pay"/);
+  });
+
+  it("renders up to five recommended jobs from the latest analysis", () => {
+    const jobs = Array.from({ length: 6 }, (_, index) => ({
+      id: `job-${index + 1}`,
+      title: `Backend Engineer ${index + 1}`,
+      company: "Acme Corp",
+      location: "Bengaluru",
+      url: "https://example.com/job",
+      description: "Build APIs",
+      requiredSkills: ["Go", "Kubernetes"],
+      matchPercentage: 85,
+      matchedSkills: ["Go"],
+      missingSkills: ["Kubernetes"],
+      isRemote: false,
+      employmentType: "Full-time",
+      postedAt: "2026-10-25T00:00:00.000Z",
+    }));
+    const html = renderToStaticMarkup(
+      <HomeBoardView
+        status="ready"
+        onRetryProfile={noop}
+        onRetryReport={noop}
+        atsScore={75}
+        report={readyReport()}
+        profile={profile()}
+        onProfile={noop}
+        latestAnalysis={{ id: "analysis-1", jobs }}
+      />,
+    );
+    assert.match(html, /Recommended for you/);
+    assert.match(html, /See all 6 matches/);
+    assert.match(html, /Backend Engineer 1/);
+    assert.match(html, /Backend Engineer 5/);
+    assert.doesNotMatch(html, /Backend Engineer 6/);
+    assert.match(html, /Explore 1 more tailored roles/);
+    assert.match(html, /href="\/analyze\?id=analysis-1"/);
   });
 });

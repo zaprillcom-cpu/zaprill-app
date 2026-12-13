@@ -1,3 +1,4 @@
+import { Search } from "lucide-react";
 import Link from "next/link";
 import type { JSX } from "react";
 import {
@@ -52,8 +53,20 @@ export function IntelligenceInsights({
             : report.score.careerScore}
         </p>
         <p className="text-muted-foreground text-sm">{meaning}</p>
-        <div data-primary-cta={cta.kind}>
-          <PrimaryCtaButton cta={cta} />
+        <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center">
+          <div data-primary-cta={cta.kind}>
+            <PrimaryCtaButton cta={cta} />
+          </div>
+          {cta.kind !== "analyze" ? (
+            <Button
+              variant="outline"
+              className="h-11 w-full shadow-none sm:w-auto"
+              render={<Link href="/analyze" />}
+            >
+              <Search className="size-4" aria-hidden="true" />
+              Search Jobs
+            </Button>
+          ) : null}
         </div>
       </section>
 
@@ -90,6 +103,12 @@ export function IntelligenceInsights({
         >
           <p className="text-muted-foreground text-sm">Jobs matched</p>
           <p className="font-heading text-2xl tabular-nums">{jobs}</p>
+          <Link
+            href="/analyze"
+            className="text-muted-foreground text-sm hover:text-foreground"
+          >
+            Search jobs
+          </Link>
         </article>
       </section>
 
@@ -215,7 +234,7 @@ export function IntelligenceInsights({
 function PrimaryCtaButton({ cta }: { cta: IntelligencePrimaryCta }) {
   return (
     <Button
-      className="mt-4 h-11 w-full shadow-none sm:w-auto"
+      className="h-11 w-full shadow-none sm:w-auto"
       render={<Link href={cta.href} />}
     >
       {cta.label}
